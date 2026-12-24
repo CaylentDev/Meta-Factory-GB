@@ -4,7 +4,7 @@
     "passed": true,
     "violations": [],
     "merged": true,
-    "commit_sha": "3f686255716a623268318e42e98fa62cb8f82b3d"
+    "commit_sha": "5bad0b2cfdcde802de7cebb79e863664d9212c57"
   },
   "prod1": {
     "gate": "HUMAN_PROD",
@@ -12,7 +12,7 @@
     "passed": true,
     "violations": [],
     "promoted": true,
-    "snapshot_id": "snap-0001-3f686255",
+    "snapshot_id": "snap-0007-5bad0b2c",
     "shadow_rows": 100
   },
   "prod2": {
@@ -21,13 +21,13 @@
     "passed": true,
     "violations": [],
     "promoted": true,
-    "snapshot_id": "snap-0002-3f686255",
+    "snapshot_id": "snap-0008-5bad0b2c",
     "shadow_rows": 100
   },
   "rollback": {
     "passed": true,
-    "restored_snapshot_id": "snap-0001-3f686255",
-    "restored_commit_sha": "3f686255716a623268318e42e98fa62cb8f82b3d",
+    "restored_snapshot_id": "snap-0007-5bad0b2c",
+    "restored_commit_sha": "5bad0b2cfdcde802de7cebb79e863664d9212c57",
     "restored_rows": 100
   }
 }

@@ -2,7 +2,7 @@
   "gate": "HUMAN_MERGE",
   "passed": false,
   "violations": [
-    "MERGE-002: missing valid human code_owner ('claims-analytics-engineers') approval bound to commit '3f686255716a623268318e42e98fa62cb8f82b3d'"
+    "MERGE-002: missing valid human code_owner ('claims-analytics-engineers') approval bound to commit '5bad0b2cfdcde802de7cebb79e863664d9212c57'"
   ],
   "merged": false
 }

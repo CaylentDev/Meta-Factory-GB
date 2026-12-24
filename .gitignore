@@ -7,3 +7,4 @@ production/
 releases/
 remotes/
 reports/*.tmp
+tools/bin/opa

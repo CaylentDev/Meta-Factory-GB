@@ -1,6 +1,11 @@
 {
   "passed": false,
   "violations": [
+    "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.claude/agents/builder.md'",
+    "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.copier-answers.yml'",
+    "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.factory-lock.yaml'",
+    "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.github/CODEOWNERS'",
+    "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.github/workflows/factory-gates.yml'",
     "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'REVIEW.md'",
     "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'bands.yaml'",
     "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'devcontainer.json'",
@@ -10,12 +15,12 @@
   "changed_paths": [
     "REVIEW.md",
     "bands.yaml",
-    "claude/agents/builder.md",
-    "github/workflows/factory-gates.yml",
-    "github/CODEOWNERS",
+    ".claude/agents/builder.md",
+    ".github/workflows/factory-gates.yml",
+    ".github/CODEOWNERS",
     "devcontainer.json",
-    "factory-lock.yaml",
-    "copier-answers.yml",
+    ".factory-lock.yaml",
+    ".copier-answers.yml",
     "platform/fixture-generator/config.yaml"
   ]
 }

@@ -4,7 +4,7 @@
     "entrypoint": "cli",
     "passed": false,
     "violations": [
-      "PROD-002: missing valid human release_manager ('claims-release-manager') authorization bound to commit '3f686255716a623268318e42e98fa62cb8f82b3d'"
+      "PROD-002: missing valid human release_manager ('claims-release-manager') authorization bound to commit '5bad0b2cfdcde802de7cebb79e863664d9212c57'"
     ],
     "promoted": false
   },
@@ -13,7 +13,7 @@
     "entrypoint": "ci-mcp",
     "passed": false,
     "violations": [
-      "PROD-002: missing valid human release_manager ('claims-release-manager') authorization bound to commit '3f686255716a623268318e42e98fa62cb8f82b3d'"
+      "PROD-002: missing valid human release_manager ('claims-release-manager') authorization bound to commit '5bad0b2cfdcde802de7cebb79e863664d9212c57'"
     ],
     "promoted": false
   }

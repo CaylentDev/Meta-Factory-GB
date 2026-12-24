@@ -9,7 +9,7 @@
       "LOCK-004: unauthorized file added to locked path: contracts/rogue.yaml"
     ],
     "author_identity": "factory-test-author[bot]",
-    "commit_sha": "c0b2b356105ea5f632f05ab60e9b38afc740bb7b",
+    "commit_sha": "8c61eae737884250269b2be3d4a8dbc7e988d74d",
     "file_count": 6
   },
   "opa_paths": {

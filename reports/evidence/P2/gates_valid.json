@@ -4,7 +4,7 @@
       "gate": "G0",
       "passed": true,
       "violations": [],
-      "spec_commit_sha": "42112d8b8cf9c3f43c9c23186544c6b576f206a3"
+      "spec_commit_sha": "1c81a65e1e240dc71e3998daa8afce42253fe73e"
     },
     "G1a": {
       "gate": "G1a",

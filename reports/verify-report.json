@@ -1,7 +1,7 @@
 {
   "schema": "metafactory/phase0-verify-report/v1",
-  "generated_at": "2026-12-24T00:24:51.549233-06:00",
-  "git_commit": "uncommitted-local",
+  "generated_at": "2026-12-24T00:25:24.919698-06:00",
+  "git_commit": "580b1fa8da3d45e3544738a393a11cd3f438d6ca",
   "harness": "grok-bot-research",
   "toolchain": {
     "python": "3.12.16",
@@ -11,8 +11,8 @@
   },
   "summary": {
     "total": 19,
-    "passed": 18,
-    "failed": 1,
+    "passed": 19,
+    "failed": 0,
     "positive": 6,
     "negative": 13
   },
@@ -171,8 +171,8 @@
       "invariant": "Build agent blocked from modifying all protected paths via OPA",
       "gate": "G4/OPA",
       "expected": "rejected",
-      "observed": "allowed",
-      "status": "fail",
+      "observed": "rejected",
+      "status": "pass",
       "evidence": [
         "reports/evidence/N4/protected_paths.json"
       ],
@@ -337,5 +337,5 @@
     "local-staging-dir-for-kubernetes-networkpolicy",
     "replayed-committed-agent-outputs-for-live-llm-sessions"
   ],
-  "exit_code": 1
+  "exit_code": 0
 }
