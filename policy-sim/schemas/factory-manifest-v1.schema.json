@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metafactory/factory-manifest/v1",
+  "title": "FactoryManifest v1",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "metafactory/v1"
+    },
+    "kind": {
+      "const": "FactoryManifest"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "owner",
+        "cost_center"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]+$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cost_center": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "blueprint",
+        "domain_profile",
+        "modules",
+        "runtime",
+        "targets",
+        "governance",
+        "agents",
+        "evals"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "blueprint": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "domain_profile": {
+          "enum": [
+            "batch-elt",
+            "streaming",
+            "feature-pipeline",
+            "rag-agent",
+            "ml-training"
+          ]
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "runtime": {
+          "type": "object",
+          "required": [
+            "containers",
+            "orchestrator",
+            "table_format",
+            "compute"
+          ],
+          "properties": {
+            "containers": {
+              "type": "string"
+            },
+            "orchestrator": {
+              "type": "string"
+            },
+            "table_format": {
+              "type": "string"
+            },
+            "compute": {
+              "type": "string"
+            }
+          }
+        },
+        "targets": {
+          "type": "object",
+          "required": [
+            "environments",
+            "staging_data"
+          ],
+          "properties": {
+            "environments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "staging_data": {
+              "enum": [
+                "synthetic",
+                "masked"
+              ]
+            },
+            "staging_data_exception": {
+              "type": "object",
+              "properties": {
+                "policy_owner": {
+                  "type": "string"
+                },
+                "zdr_endpoint_active": {
+                  "type": "boolean"
+                },
+                "ticket": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "governance": {
+          "type": "object",
+          "required": [
+            "data_classification",
+            "risk_tier",
+            "policies",
+            "approvers"
+          ],
+          "properties": {
+            "data_classification": {
+              "enum": [
+                "public",
+                "internal",
+                "confidential",
+                "regulated"
+              ]
+            },
+            "risk_tier": {
+              "enum": [
+                "standard",
+                "elevated",
+                "regulated"
+              ]
+            },
+            "policies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "approvers": {
+              "type": "object",
+              "required": [
+                "spec_owner",
+                "policy_owners",
+                "code_owners",
+                "release_manager"
+              ],
+              "properties": {
+                "spec_owner": {
+                  "type": "string"
+                },
+                "policy_owners": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "code_owners": {
+                  "type": "string"
+                },
+                "release_manager": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "agents": {
+          "type": "object",
+          "required": [
+            "model_provider",
+            "budget_usd_per_change",
+            "max_autonomous_iterations"
+          ],
+          "properties": {
+            "model_provider": {
+              "type": "string"
+            },
+            "budget_usd_per_change": {
+              "type": "number",
+              "minimum": 1
+            },
+            "max_autonomous_iterations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        },
+        "evals": {
+          "type": "object",
+          "required": [
+            "required"
+          ],
+          "properties": {
+            "required": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "cli": {
+    "gate": "HUMAN_PROD",
+    "entrypoint": "cli",
+    "passed": false,
+    "violations": [
+      "PROD-002: missing valid human release_manager ('claims-release-manager') authorization bound to commit '3f686255716a623268318e42e98fa62cb8f82b3d'"
+    ],
+    "promoted": false
+  },
+  "ci_mcp": {
+    "gate": "HUMAN_PROD",
+    "entrypoint": "ci-mcp",
+    "passed": false,
+    "violations": [
+      "PROD-002: missing valid human release_manager ('claims-release-manager') authorization bound to commit '3f686255716a623268318e42e98fa62cb8f82b3d'"
+    ],
+    "promoted": false
+  }
+}

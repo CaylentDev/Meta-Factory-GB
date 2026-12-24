@@ -1,0 +1,15 @@
+schema: metafactory/orchestration-assets/v1
+schedule: "0 5 * * *"
+freshness_slo: "06:00 local"
+assets:
+  - name: stg_providers
+    model: pipelines/models/stg_providers.sql
+    deps: []
+  - name: stg_claims
+    model: pipelines/models/stg_claims.sql
+    deps: []
+  - name: claims_enriched
+    model: pipelines/models/claims_enriched.sql
+    deps: [stg_providers, stg_claims]
+    partition_by: claim_date
+    overwrite_mode: idempotent_partition

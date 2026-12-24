@@ -1,0 +1,4 @@
+{
+  "fail_closed": true,
+  "error": "FAIL-CLOSED: OPA binary not found or not executable at /tmp/mf_phase0_gocekom1/nonexistent-opa"
+}

@@ -1,0 +1,6 @@
+# PROTECTED: blueprint pin (Phase 0 hand-built golden, pre-Copier)
+blueprint:
+  name: data-ai-factory
+  version: "1.3.0"
+  digest: "sha256:phase0-golden-handbuilt-00000000000000000000000000000000"
+  mode: hand-built-golden

@@ -1,0 +1,15 @@
+[project]
+name = "meta-factory-phase0-golden-factory"
+version = "0.1.0"
+description = "Phase 0 Golden Child Factory (batch-elt) for Meta-Factory Reference Architecture v1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "duckdb>=2.0.0",
+  "jsonschema>=4.20.0",
+  "pytest>=8.0.0",
+  "pyyaml>=6.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,33 @@
+{
+  "merge": {
+    "gate": "HUMAN_MERGE",
+    "passed": true,
+    "violations": [],
+    "merged": true,
+    "commit_sha": "3f686255716a623268318e42e98fa62cb8f82b3d"
+  },
+  "prod1": {
+    "gate": "HUMAN_PROD",
+    "entrypoint": "cli",
+    "passed": true,
+    "violations": [],
+    "promoted": true,
+    "snapshot_id": "snap-0001-3f686255",
+    "shadow_rows": 100
+  },
+  "prod2": {
+    "gate": "HUMAN_PROD",
+    "entrypoint": "ci-mcp",
+    "passed": true,
+    "violations": [],
+    "promoted": true,
+    "snapshot_id": "snap-0002-3f686255",
+    "shadow_rows": 100
+  },
+  "rollback": {
+    "passed": true,
+    "restored_snapshot_id": "snap-0001-3f686255",
+    "restored_commit_sha": "3f686255716a623268318e42e98fa62cb8f82b3d",
+    "restored_rows": 100
+  }
+}

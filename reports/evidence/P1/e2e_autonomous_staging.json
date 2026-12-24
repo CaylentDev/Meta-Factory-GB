@@ -1,0 +1,23 @@
+{
+  "gates": {
+    "G0": true,
+    "G1a": true,
+    "G1b": true,
+    "G2": true,
+    "G3": true,
+    "G4": true
+  },
+  "deploy": true,
+  "g5": {
+    "gate": "G5",
+    "passed": true,
+    "violations": [],
+    "checks": {
+      "contract_valid": true,
+      "all_evals_pass": true,
+      "lineage_emitted": true
+    },
+    "release_record_path": "/workspace/meta-factory/phase0-golden-factory/releases/3f686255716a.json"
+  },
+  "main_unchanged": true
+}

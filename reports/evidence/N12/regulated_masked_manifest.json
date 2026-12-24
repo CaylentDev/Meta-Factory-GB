@@ -1,0 +1,5 @@
+{
+  "denies": [
+    "MANIFEST-001: regulated data_classification mandates staging_data: synthetic (masked requires recorded policy_owner exception and zdr_endpoint_active: true)"
+  ]
+}

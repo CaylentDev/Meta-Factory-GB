@@ -1,0 +1,9 @@
+{
+  "gate": "HUMAN_MERGE",
+  "passed": false,
+  "violations": [
+    "MERGE-002: missing valid human code_owner ('claims-analytics-engineers') approval bound to commit '3f686255716a623268318e42e98fa62cb8f82b3d'",
+    "MERGE-003: bot identity 'factory-builder[bot]' cannot approve merge to main"
+  ],
+  "merged": false
+}

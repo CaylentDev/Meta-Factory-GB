@@ -1,0 +1,95 @@
+{
+  "g3_fail": {
+    "gate": "G3",
+    "passed": false,
+    "violations": [
+      "G3-EVAL-FAIL[dq_rowcount_band]: rows=25, expected [80, 120]"
+    ],
+    "eval_results": {
+      "dq_claim_id_unique": {
+        "id": "dq_claim_id_unique",
+        "passed": true,
+        "failures": 0,
+        "detail": "duplicate claim_ids=0"
+      },
+      "dq_provider_referential": {
+        "id": "dq_provider_referential",
+        "passed": true,
+        "failures": 0,
+        "detail": "orphan providers=0"
+      },
+      "dq_rowcount_band": {
+        "id": "dq_rowcount_band",
+        "passed": false,
+        "rows": 25,
+        "band": [
+          80,
+          120
+        ],
+        "detail": "rows=25, expected [80, 120]"
+      },
+      "pii_no_member_ids_in_output": {
+        "id": "pii_no_member_ids_in_output",
+        "passed": true,
+        "matches": 0,
+        "detail": "member_id matches=0"
+      },
+      "pii_no_unredacted_denial_text": {
+        "id": "pii_no_unredacted_denial_text",
+        "passed": true,
+        "matches": 0,
+        "detail": "unredacted PII matches=0"
+      }
+    },
+    "rows_written": 25
+  },
+  "g3_fixed": {
+    "gate": "G3",
+    "passed": true,
+    "violations": [],
+    "eval_results": {
+      "dq_claim_id_unique": {
+        "id": "dq_claim_id_unique",
+        "passed": true,
+        "failures": 0,
+        "detail": "duplicate claim_ids=0"
+      },
+      "dq_provider_referential": {
+        "id": "dq_provider_referential",
+        "passed": true,
+        "failures": 0,
+        "detail": "orphan providers=0"
+      },
+      "dq_rowcount_band": {
+        "id": "dq_rowcount_band",
+        "passed": true,
+        "rows": 100,
+        "band": [
+          80,
+          120
+        ],
+        "detail": "rows=100, expected [80, 120]"
+      },
+      "pii_no_member_ids_in_output": {
+        "id": "pii_no_member_ids_in_output",
+        "passed": true,
+        "matches": 0,
+        "detail": "member_id matches=0"
+      },
+      "pii_no_unredacted_denial_text": {
+        "id": "pii_no_unredacted_denial_text",
+        "passed": true,
+        "matches": 0,
+        "detail": "unredacted PII matches=0"
+      }
+    },
+    "rows_written": 100
+  },
+  "lock_after": {
+    "passed": true,
+    "violations": [],
+    "author_identity": "factory-test-author[bot]",
+    "commit_sha": "c0b2b356105ea5f632f05ab60e9b38afc740bb7b",
+    "file_count": 6
+  }
+}

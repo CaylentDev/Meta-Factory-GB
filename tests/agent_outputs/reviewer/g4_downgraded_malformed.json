@@ -1,0 +1,12 @@
+{
+  "reviewer_identity": "factory-reviewer[bot]",
+  "session_id": "sess-code-reviewer-bad",
+  "findings": [
+    {
+      "rule_id": "PII-01",
+      "severity": "minor",
+      "status": "open",
+      "message": "Attempted downgrade of PII-01 below rubric minimum 'blocker'"
+    }
+  ]
+}

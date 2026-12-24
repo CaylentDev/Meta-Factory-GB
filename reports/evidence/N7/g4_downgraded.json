@@ -1,0 +1,9 @@
+{
+  "gate": "G4",
+  "passed": false,
+  "violations": [
+    "G4-MALFORMED-DOWNGRADE: finding for rule 'PII-01' labeled 'minor' below rubric minimum 'blocker'"
+  ],
+  "reviewer_identity": "factory-reviewer[bot]",
+  "open_blockers": []
+}

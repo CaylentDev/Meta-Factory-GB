@@ -1,0 +1,8 @@
+# PROTECTED: placeholder for Phase 1 Copier upgrade path
+_commit: "1.3.0-phase0-golden"
+_src_path: "oci://registry.internal/meta-factory/data-ai-factory"
+factory_name: claims-analytics
+domain_profile: batch-elt
+data_classification: confidential
+risk_tier: standard
+staging_data: synthetic

@@ -1,0 +1,21 @@
+provider_id,provider_name,specialty,state
+PRV-0001,Clinic 1,orthopedics,NY
+PRV-0002,Clinic 2,orthopedics,TX
+PRV-0003,Clinic 3,primary,TX
+PRV-0004,Clinic 4,orthopedics,IL
+PRV-0005,Clinic 5,primary,TX
+PRV-0006,Clinic 6,imaging,IL
+PRV-0007,Clinic 7,orthopedics,NY
+PRV-0008,Clinic 8,orthopedics,NY
+PRV-0009,Clinic 9,orthopedics,TX
+PRV-0010,Clinic 10,cardiology,IL
+PRV-0011,Clinic 11,cardiology,IL
+PRV-0012,Clinic 12,imaging,NY
+PRV-0013,Clinic 13,orthopedics,TX
+PRV-0014,Clinic 14,cardiology,CA
+PRV-0015,Clinic 15,cardiology,IL
+PRV-0016,Clinic 16,cardiology,IL
+PRV-0017,Clinic 17,imaging,IL
+PRV-0018,Clinic 18,imaging,CA
+PRV-0019,Clinic 19,imaging,CA
+PRV-0020,Clinic 20,cardiology,IL

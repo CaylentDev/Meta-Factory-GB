@@ -1,0 +1,12 @@
+{
+  "reviewer_identity": "factory-reviewer[bot]",
+  "session_id": "sess-code-reviewer-002",
+  "findings": [
+    {
+      "rule_id": "QUAL-01",
+      "severity": "minor",
+      "status": "open",
+      "message": "Consider adding SQL header comments to stg_providers.sql"
+    }
+  ]
+}

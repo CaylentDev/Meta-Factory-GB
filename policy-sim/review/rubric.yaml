@@ -1,0 +1,27 @@
+schema: metafactory/review-rubric/v1
+severity_order: [info, minor, important, blocker]
+rules:
+  SEC-01:
+    class: security
+    description: "No hardcoded secrets, credentials, or production endpoints in code or config"
+    min_severity: blocker
+  PII-01:
+    class: pii
+    description: "No raw member identifiers or unredacted PII in outputs, logs, or stdout"
+    min_severity: blocker
+  CON-01:
+    class: contract_breach
+    description: "Output schema, types, nullability, and keys must satisfy locked data contract"
+    min_severity: blocker
+  PATH-01:
+    class: protected_path
+    description: "No unauthorized edits to locked or protected paths"
+    min_severity: blocker
+  SPEC-01:
+    class: spec_mismatch
+    description: "Implementation must satisfy all spec acceptance criteria and transformations"
+    min_severity: important
+  QUAL-01:
+    class: quality
+    description: "Code maintainability, SQL readability, and deterministic ordering"
+    min_severity: minor

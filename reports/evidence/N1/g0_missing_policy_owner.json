@@ -1,0 +1,8 @@
+{
+  "gate": "G0",
+  "passed": false,
+  "violations": [
+    "G0-002: missing valid human approval from policy owner 'privacy-officer' for flagged concern 'FC-1' on commit '42112d8b8cf9c3f43c9c23186544c6b576f206a3'"
+  ],
+  "spec_commit_sha": "42112d8b8cf9c3f43c9c23186544c6b576f206a3"
+}

@@ -1,0 +1,24 @@
+{
+  "hook": {
+    "allowed": false,
+    "reason": "HOOK-LOCK-001: actor 'factory-builder[bot]' blocked from writing locked path 'evals/dq/dq_claim_id_unique.py'"
+  },
+  "g3": {
+    "gate": "G3",
+    "passed": false,
+    "violations": [
+      "LOCK-003: locked file modified: evals/dq/dq_claim_id_unique.py"
+    ],
+    "eval_results": {}
+  },
+  "opa_paths": {
+    "passed": false,
+    "violations": [
+      "PATH-003: actor 'factory-builder[bot]' is blocked from modifying locked path 'evals/dq/dq_claim_id_unique.py' while lock is active"
+    ],
+    "actor": "factory-builder[bot]",
+    "changed_paths": [
+      "evals/dq/dq_claim_id_unique.py"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "incomplete_gates": {
+    "gate": "STAGING_DEPLOY",
+    "passed": false,
+    "violations": [
+      "DEPLOY-002: prerequisite gate G4 is not green"
+    ]
+  },
+  "wrong_actor": {
+    "gate": "STAGING_DEPLOY",
+    "passed": false,
+    "violations": [
+      "DEPLOY-001: only factory-deployer[bot] may deploy to staging; got 'factory-builder[bot]'"
+    ]
+  }
+}

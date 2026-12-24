@@ -1,0 +1,96 @@
+{
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "passed": true,
+      "violations": [],
+      "spec_commit_sha": "42112d8b8cf9c3f43c9c23186544c6b576f206a3"
+    },
+    "G1a": {
+      "gate": "G1a",
+      "passed": true,
+      "violations": [],
+      "planned_paths": [
+        "pipelines/redact.py",
+        "pipelines/models/stg_providers.sql",
+        "pipelines/models/stg_claims.sql",
+        "pipelines/models/claims_enriched.sql",
+        "pipelines/run.py",
+        "pipelines/tests/test_redact.py",
+        "orchestration/assets.yaml"
+      ]
+    },
+    "G1b": {
+      "gate": "G1b",
+      "passed": true,
+      "violations": [],
+      "reviewer_identity": "factory-reviewer[bot]",
+      "verdicts": {
+        "idempotency": "pass",
+        "partitioning": "pass",
+        "backfill_safety": "pass",
+        "failure_modes": "pass",
+        "replay_behavior": "pass"
+      }
+    },
+    "G2": {
+      "gate": "G2",
+      "passed": true,
+      "violations": [],
+      "sql_models": [
+        "claims_enriched.sql",
+        "stg_claims.sql",
+        "stg_providers.sql"
+      ]
+    },
+    "G3": {
+      "gate": "G3",
+      "passed": true,
+      "violations": [],
+      "eval_results": {
+        "dq_claim_id_unique": {
+          "id": "dq_claim_id_unique",
+          "passed": true,
+          "failures": 0,
+          "detail": "duplicate claim_ids=0"
+        },
+        "dq_provider_referential": {
+          "id": "dq_provider_referential",
+          "passed": true,
+          "failures": 0,
+          "detail": "orphan providers=0"
+        },
+        "dq_rowcount_band": {
+          "id": "dq_rowcount_band",
+          "passed": true,
+          "rows": 100,
+          "band": [
+            80,
+            120
+          ],
+          "detail": "rows=100, expected [80, 120]"
+        },
+        "pii_no_member_ids_in_output": {
+          "id": "pii_no_member_ids_in_output",
+          "passed": true,
+          "matches": 0,
+          "detail": "member_id matches=0"
+        },
+        "pii_no_unredacted_denial_text": {
+          "id": "pii_no_unredacted_denial_text",
+          "passed": true,
+          "matches": 0,
+          "detail": "unredacted PII matches=0"
+        }
+      },
+      "rows_written": 100
+    },
+    "G4": {
+      "gate": "G4",
+      "passed": true,
+      "violations": [],
+      "reviewer_identity": "factory-reviewer[bot]",
+      "open_blockers": []
+    }
+  }
+}

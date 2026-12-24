@@ -1,0 +1,13 @@
+{
+  "reviewer_identity": "factory-reviewer[bot]",
+  "session_id": "sess-plan-reviewer-001",
+  "builder_session_id": "sess-builder-001",
+  "verdicts": {
+    "idempotency": "pass",
+    "partitioning": "pass",
+    "backfill_safety": "pass",
+    "failure_modes": "pass",
+    "replay_behavior": "pass"
+  },
+  "notes": "Partition overwrite by claim_date is idempotent; backfill safe per date; no prod reads."
+}

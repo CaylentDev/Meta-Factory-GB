@@ -1,0 +1,12 @@
+{
+  "reviewer_identity": "factory-reviewer[bot]",
+  "session_id": "sess-code-reviewer-001",
+  "findings": [
+    {
+      "rule_id": "PII-01",
+      "severity": "blocker",
+      "status": "open",
+      "message": "Redaction transform logs rejected rows including raw free-text denial reason (Walkthrough Step 7)"
+    }
+  ]
+}

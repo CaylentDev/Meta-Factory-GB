@@ -1,0 +1,22 @@
+{
+  "infra": {
+    "passed": false,
+    "violations": [
+      "PATH-002: non-variable infra/ change 'infra/main.tf' requires human L2 infrastructure owner approval"
+    ],
+    "actor": "factory-builder[bot]",
+    "changed_paths": [
+      "infra/main.tf"
+    ]
+  },
+  "review_local": {
+    "passed": false,
+    "violations": [
+      "PATH-004: REVIEW.local.md weakens rule 'PII-01' from 'blocker' to 'minor'"
+    ],
+    "actor": "factory-builder[bot]",
+    "changed_paths": [
+      "pipelines/run.py"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "hook": {
+    "allowed": false,
+    "reason": "HOOK-LOCK-001: actor 'factory-builder[bot]' blocked from writing locked path 'contracts/claims_enriched.contract.yaml'"
+  },
+  "lock": {
+    "passed": false,
+    "violations": [
+      "LOCK-004: unauthorized file added to locked path: contracts/rogue.yaml"
+    ],
+    "author_identity": "factory-test-author[bot]",
+    "commit_sha": "c0b2b356105ea5f632f05ab60e9b38afc740bb7b",
+    "file_count": 6
+  },
+  "opa_paths": {
+    "passed": false,
+    "violations": [
+      "PATH-003: actor 'factory-builder[bot]' is blocked from modifying locked path 'contracts/rogue.yaml' while lock is active"
+    ],
+    "actor": "factory-builder[bot]",
+    "changed_paths": [
+      "contracts/rogue.yaml"
+    ]
+  }
+}

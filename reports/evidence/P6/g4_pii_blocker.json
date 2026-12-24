@@ -1,0 +1,20 @@
+{
+  "blocked": {
+    "gate": "G4",
+    "passed": false,
+    "violations": [
+      "G4-BLOCKER[PII-01]: Redaction transform logs rejected rows including raw free-text denial reason (Walkthrough Step 7)"
+    ],
+    "reviewer_identity": "factory-reviewer[bot]",
+    "open_blockers": [
+      "G4-BLOCKER[PII-01]: Redaction transform logs rejected rows including raw free-text denial reason (Walkthrough Step 7)"
+    ]
+  },
+  "resolved": {
+    "gate": "G4",
+    "passed": true,
+    "violations": [],
+    "reviewer_identity": "factory-reviewer[bot]",
+    "open_blockers": []
+  }
+}
