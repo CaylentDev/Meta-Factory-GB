@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "supplychain_denies": [
+    "SC-001: workflow 'factory-gates.yml' reference 'breakthru/meta-factory-policy/.github/workflows/enforce-gates.yml@main' is not pinned to a 40-char commit SHA"
+  ],
+  "network_denies": [],
+  "gateway_denies": [],
+  "violations": [
+    "SC-001: workflow 'factory-gates.yml' reference 'breakthru/meta-factory-policy/.github/workflows/enforce-gates.yml@main' is not pinned to a 40-char commit SHA"
+  ]
+}

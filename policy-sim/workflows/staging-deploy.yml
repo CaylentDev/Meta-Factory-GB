@@ -1,0 +1,13 @@
+# Owned by meta-factory-policy (Security/compliance)
+name: Enforce Autonomous Staging Deploy + G5
+on:
+  workflow_call:
+    inputs:
+      commit_sha: { required: true, type: string }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - name: Deploy verified PR branch by commit SHA and run G5
+        run: echo "Policy-owned staging deploy + G5"

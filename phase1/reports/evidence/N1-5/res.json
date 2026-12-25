@@ -1,0 +1,14 @@
+{
+  "bad_mod": {
+    "passed": false,
+    "violations": [
+      "P1-MANIFEST-002: module 'retrieval-rag' is outside the bounded menu for profile 'batch-elt'"
+    ]
+  },
+  "bad_schema": {
+    "passed": false,
+    "violations": [
+      "SCHEMA-MANIFEST: 'metadata' is a required property"
+    ]
+  }
+}

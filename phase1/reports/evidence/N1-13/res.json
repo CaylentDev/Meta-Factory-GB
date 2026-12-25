@@ -1,0 +1,8 @@
+{
+  "gate": "G0",
+  "passed": false,
+  "violations": [
+    "SPEC-001: input dataset 'policy_corpus' classification 'regulated' exceeds factory manifest ceiling 'confidential'"
+  ],
+  "spec_commit_sha": "abc123"
+}

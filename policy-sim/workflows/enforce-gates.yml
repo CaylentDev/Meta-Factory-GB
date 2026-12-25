@@ -1,0 +1,13 @@
+# Owned by meta-factory-policy (Security/compliance)
+name: Enforce Child Factory Gates (G0-G4)
+on:
+  workflow_call:
+    inputs:
+      spec_path: { required: true, type: string }
+jobs:
+  enforce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - name: Run G0-G4 deterministic policy gates
+        run: echo "Policy-owned G0-G4 enforcement workflow"

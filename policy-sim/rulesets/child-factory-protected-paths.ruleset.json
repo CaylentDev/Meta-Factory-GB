@@ -1,0 +1,37 @@
+{
+  "name": "child-factory-protected-paths",
+  "owner": "meta-factory-policy",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "~DEFAULT_BRANCH",
+        "refs/heads/feat/*"
+      ]
+    }
+  },
+  "protected_paths": [
+    ".factory-lock.yaml",
+    ".copier-answers.yml",
+    "REVIEW.md",
+    "bands.yaml",
+    ".claude/settings.json",
+    ".claude/skills/",
+    ".claude/agents/",
+    ".github/CODEOWNERS",
+    ".github/workflows/",
+    "platform/",
+    "infra/",
+    "devcontainer.json"
+  ],
+  "required_status_checks": [
+    "G0",
+    "G1a",
+    "G1b",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "require_code_owner_review_on_main": true
+}

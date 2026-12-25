@@ -1,0 +1,42 @@
+apiVersion: metafactory/v1
+kind: FactoryManifest
+metadata:
+  name: policy-assistant
+  owner: ai-platform-team
+  cost_center: CC-2088
+spec:
+  blueprint:
+    name: data-ai-factory
+    version: "1.3.0"
+  domain_profile: rag-agent
+  modules:
+    - ingestion-docs
+    - embedding-index
+    - retrieval-rag
+    - eval-rag
+    - dlp-pii-guard
+    - lineage-openlineage
+    - orchestrator-dagster
+  runtime:
+    containers: oci
+    orchestrator: dagster
+    table_format: iceberg
+    compute: kubernetes
+  targets:
+    environments: [staging, production]
+    staging_data: synthetic
+  governance:
+    data_classification: confidential
+    risk_tier: standard
+    policies: [pii-handling, dlp-gateway, separation-of-duties]
+    approvers:
+      spec_owner: policy-product-owner
+      policy_owners: [privacy-officer]
+      code_owners: policy-assistant-engineers
+      release_manager: policy-release-manager
+  agents:
+    model_provider: anthropic
+    budget_usd_per_change: 30
+    max_autonomous_iterations: 6
+  evals:
+    required: [rag-retrieval-recall, rag-faithfulness, rag-citation-accuracy, pii-negative]

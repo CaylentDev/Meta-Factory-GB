@@ -1,0 +1,13 @@
+# Owned by meta-factory-policy (Security/compliance)
+name: Enforce Human Merge & Production Release Gate
+on:
+  workflow_call:
+    inputs:
+      commit_sha: { required: true, type: string }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - name: Enforce human code-owner merge and release-manager prod gate
+        run: echo "Policy-owned human release gate"

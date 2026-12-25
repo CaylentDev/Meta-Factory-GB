@@ -1,0 +1,8 @@
+{
+  "no_zdr": [
+    "GW-001: data_classification 'confidential' mandates model gateway zero_data_retention: true"
+  ],
+  "no_dlp": [
+    "GW-002: data_classification 'regulated' mandates model gateway dlp_scrubbing.enabled: true"
+  ]
+}

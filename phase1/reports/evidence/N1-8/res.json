@@ -1,0 +1,9 @@
+{
+  "prod_egress": [
+    "NET-002: staging NetworkPolicy 'bad-prod-egress' allows egress to production namespace 'production'",
+    "NET-004: staging NetworkPolicy 'bad-prod-egress' allows forbidden egress CIDR '10.200.0.0/16'"
+  ],
+  "missing_deny": [
+    "NET-001: staging environment missing Kubernetes NetworkPolicy with policyTypes containing Egress (default-deny required)"
+  ]
+}

@@ -1,0 +1,40 @@
+apiVersion: metafactory/v1
+kind: FactoryManifest
+metadata:
+  name: claims-analytics
+  owner: data-platform-team
+  cost_center: CC-1042
+spec:
+  blueprint:
+    name: data-ai-factory
+    version: "1.3.0"
+  domain_profile: batch-elt
+  modules:
+    - ingestion-batch
+    - transform-dbt
+    - data-quality
+    - lineage-openlineage
+    - orchestrator-dagster
+  runtime:
+    containers: oci
+    orchestrator: dagster
+    table_format: iceberg
+    compute: kubernetes
+  targets:
+    environments: [staging, production]
+    staging_data: synthetic
+  governance:
+    data_classification: confidential
+    risk_tier: standard
+    policies: [pii-handling, retention-7y, separation-of-duties]
+    approvers:
+      spec_owner: claims-product-owner
+      policy_owners: [privacy-officer]
+      code_owners: claims-analytics-engineers
+      release_manager: claims-release-manager
+  agents:
+    model_provider: anthropic
+    budget_usd_per_change: 25
+    max_autonomous_iterations: 6
+  evals:
+    required: [data-contract, data-quality, pii-negative]

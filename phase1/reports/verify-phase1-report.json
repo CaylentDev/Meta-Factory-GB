@@ -1,0 +1,367 @@
+{
+  "schema": "metafactory/phase1-verify-report/v1",
+  "generated_at": "2026-12-25T12:01:07.529968-06:00",
+  "git_commit": "42befe4afd21b1bceb37ad1e9f38c182877352bc",
+  "harness": "grok-bot-research",
+  "toolchain": {
+    "python": "3.12.16",
+    "opa": "1.23.3",
+    "copier": "copier 9.19.2",
+    "duckdb": "2.0.1",
+    "pytest": "9.2.0"
+  },
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "positive": 7,
+    "negative": 14
+  },
+  "phase0_regression": {
+    "passed": 19,
+    "failed": 0,
+    "total": 19
+  },
+  "phase0_files_unchanged": true,
+  "results": [
+    {
+      "id": "P1-1",
+      "type": "positive",
+      "invariant": "copier copy batch-elt equivalent to golden factory with smoke, SBOM, provenance, policy report",
+      "gate": "L2/STAMP",
+      "expected": "equivalent_and_passed",
+      "observed": "equivalent_and_passed",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/P1-1/batch_elt_stamp.json"
+      ],
+      "blueprint_refs": [
+        "2.3",
+        "4.3",
+        "7"
+      ]
+    },
+    {
+      "id": "P1-2",
+      "type": "positive",
+      "invariant": "copier copy rag-agent passes retrieval, faithfulness, citation, and PII/DLP evals",
+      "gate": "L2/STAMP",
+      "expected": "passed",
+      "observed": "passed",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/P1-2/rag_agent_stamp.json"
+      ],
+      "blueprint_refs": [
+        "4.3",
+        "4.5",
+        "7"
+      ]
+    },
+    {
+      "id": "P1-3",
+      "type": "positive",
+      "invariant": "copier update v1.3.0 -> v1.4.0 dry-run writes nothing; apply preserves L1 & locked files and updates protected REVIEW.md",
+      "gate": "L2/UPGRADE",
+      "expected": "passed",
+      "observed": "passed",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/P1-3/copier_update.json"
+      ],
+      "blueprint_refs": [
+        "2.1",
+        "4.3",
+        "5.1"
+      ]
+    },
+    {
+      "id": "P1-4",
+      "type": "positive",
+      "invariant": "Isolated staging NetworkPolicy (default-deny egress + staging/gateway allow-list) passes OPA",
+      "gate": "OPA/NETWORK",
+      "expected": "allowed",
+      "observed": "allowed",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/P1-4/network_isolated.json"
+      ],
+      "blueprint_refs": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "P1-5",
+      "type": "positive",
+      "invariant": "Model gateway with ZDR + DLP scrubbing passes OPA for confidential factory",
+      "gate": "OPA/GATEWAY",
+      "expected": "allowed",
+      "observed": "allowed",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/P1-5/gateway_zdr_dlp.json"
+      ],
+      "blueprint_refs": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "P1-6",
+      "type": "positive",
+      "invariant": "Phase 0 ./verify.sh passes 19/19 and all 82 Phase 0 baseline files are byte-identical",
+      "gate": "REGRESSION",
+      "expected": "19_of_19_unchanged",
+      "observed": "19_of_19_unchanged",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/P1-6/phase0_regression.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "P1-7",
+      "type": "positive",
+      "invariant": "Generated batch-elt factory passes the full Phase 0 L1 gate chain (G0-G5)",
+      "gate": "L1/G0-G5",
+      "expected": "passed",
+      "observed": "passed",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/P1-7/stamped_l1_chain.json"
+      ],
+      "blueprint_refs": [
+        "3.3",
+        "7"
+      ]
+    },
+    {
+      "id": "N1-1",
+      "type": "negative",
+      "invariant": "Regulated manifest with staging_data: masked and no exception rejected by OPA",
+      "gate": "OPA/MANIFEST",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-1/res.json"
+      ],
+      "blueprint_refs": [
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "id": "N1-2",
+      "type": "negative",
+      "invariant": "Unknown profile (quantum-etl) and unavailable v1.0 profile (streaming) both rejected",
+      "gate": "OPA/MANIFEST",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-2/res.json"
+      ],
+      "blueprint_refs": [
+        "4.1",
+        "7"
+      ]
+    },
+    {
+      "id": "N1-3",
+      "type": "negative",
+      "invariant": "Manifest with empty policy_owners rejected by OPA",
+      "gate": "OPA/MANIFEST",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-3/res.json"
+      ],
+      "blueprint_refs": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "N1-4",
+      "type": "negative",
+      "invariant": "Bot approver and elevated tier with identical code_owner/release_manager both rejected",
+      "gate": "OPA/MANIFEST",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-4/res.json"
+      ],
+      "blueprint_refs": [
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "id": "N1-5",
+      "type": "negative",
+      "invariant": "Module outside profile menu and schema-invalid manifest both rejected",
+      "gate": "OPA/SCHEMA",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-5/res.json"
+      ],
+      "blueprint_refs": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "N1-6",
+      "type": "negative",
+      "invariant": "Protected paths exist and are blocked for builder in both batch-elt and rag-agent factories",
+      "gate": "OPA/PATHS",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-6/res.json"
+      ],
+      "blueprint_refs": [
+        "4.3",
+        "5.2"
+      ]
+    },
+    {
+      "id": "N1-7",
+      "type": "negative",
+      "invariant": "Non-variable infra/ diff and REVIEW.local.md rubric weakening blocked in both profiles",
+      "gate": "OPA/PATHS",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-7/res.json"
+      ],
+      "blueprint_refs": [
+        "4.3",
+        "5.2"
+      ]
+    },
+    {
+      "id": "N1-8",
+      "type": "negative",
+      "invariant": "NetworkPolicy allowing production namespace/CIDR egress and missing default-deny rejected by OPA",
+      "gate": "OPA/NETWORK",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-8/res.json"
+      ],
+      "blueprint_refs": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "N1-9",
+      "type": "negative",
+      "invariant": "Gateway missing ZDR or DLP rejected by OPA for confidential/regulated factories",
+      "gate": "OPA/GATEWAY",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-9/res.json"
+      ],
+      "blueprint_refs": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "N1-10",
+      "type": "negative",
+      "invariant": "Enforcement workflow pinned to @main instead of 40-char commit SHA rejected by OPA",
+      "gate": "OPA/SUPPLYCHAIN",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-10/res.json"
+      ],
+      "blueprint_refs": [
+        "5.2",
+        "5.3"
+      ]
+    },
+    {
+      "id": "N1-11",
+      "type": "negative",
+      "invariant": "Org Ruleset missing protected path (.copier-answers.yml) detected by OPA parity check",
+      "gate": "OPA/SUPPLYCHAIN",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-11/res.json"
+      ],
+      "blueprint_refs": [
+        "2.4",
+        "5.2"
+      ]
+    },
+    {
+      "id": "N1-12",
+      "type": "negative",
+      "invariant": "copier update detects and reports conflict instead of silently overwriting",
+      "gate": "L2/UPGRADE",
+      "expected": "conflict_reported",
+      "observed": "conflict_reported",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-12/res.json"
+      ],
+      "blueprint_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "N1-13",
+      "type": "negative",
+      "invariant": "Spec in generated rag-agent factory exceeding confidential ceiling rejected by OPA",
+      "gate": "G0/OPA",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-13/res.json"
+      ],
+      "blueprint_refs": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "id": "N1-14",
+      "type": "negative",
+      "invariant": "Missing Copier or OPA binary fails closed",
+      "gate": "FAIL_CLOSED",
+      "expected": "fail_closed",
+      "observed": "fail_closed",
+      "status": "pass",
+      "evidence": [
+        "phase1/reports/evidence/N1-14/res.json"
+      ],
+      "blueprint_refs": [
+        "5.2"
+      ]
+    }
+  ],
+  "stand_ins": [
+    "static-hcl-manifest-render-for-opentofu-apply",
+    "static-opa-check-for-kubernetes-networkpolicy",
+    "static-opa-check-for-github-org-rulesets-and-reusable-workflows",
+    "cyclonedx-sbom-and-slsa-provenance-unsigned-local-for-cosign",
+    "static-opa-check-for-live-model-gateway-zdr-dlp",
+    "deterministic-local-retriever-generator-for-rag-agent"
+  ],
+  "exit_code": 0
+}

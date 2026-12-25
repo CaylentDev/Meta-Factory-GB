@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "violations": [
+    "P1-MANIFEST-003: governance.approvers.policy_owners must list at least one human policy owner"
+  ]
+}

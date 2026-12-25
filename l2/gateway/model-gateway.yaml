@@ -1,0 +1,19 @@
+apiVersion: metafactory/v1
+kind: ModelGatewayConfig
+metadata:
+  name: breakthru-zdr-dlp-gateway
+spec:
+  provider: anthropic
+  endpoint: https://gateway.internal.breakthruventures.ai/v1/messages
+  zero_data_retention: true
+  dlp_scrubbing:
+    enabled: true
+    scopes:
+      - prompts
+      - tool_results
+      - attachments
+    redaction_rules:
+      - email
+      - ssn
+      - phone
+      - member_id

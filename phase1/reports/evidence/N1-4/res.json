@@ -1,0 +1,14 @@
+{
+  "bot": {
+    "passed": false,
+    "violations": [
+      "MANIFEST-002: approver role spec_owner cannot be a bot identity (factory-builder[bot])"
+    ]
+  },
+  "same_role": {
+    "passed": false,
+    "violations": [
+      "MANIFEST-003: elevated/regulated risk_tier requires code_owners and release_manager to be distinct roles"
+    ]
+  }
+}

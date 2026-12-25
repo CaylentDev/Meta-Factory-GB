@@ -1,0 +1,12 @@
+{
+  "gates": {
+    "G0": true,
+    "G1a": true,
+    "G1b": true,
+    "G2": true,
+    "G3": true,
+    "G4": true
+  },
+  "deploy": true,
+  "g5": true
+}

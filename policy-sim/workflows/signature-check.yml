@@ -1,0 +1,11 @@
+# Owned by meta-factory-policy (Security/compliance)
+name: Supply-Chain SBOM & Signature Verification
+on:
+  workflow_call: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - name: Verify CycloneDX SBOM and SLSA v1.2 provenance
+        run: echo "Policy-owned signature check"

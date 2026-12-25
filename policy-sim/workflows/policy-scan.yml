@@ -1,0 +1,11 @@
+# Owned by meta-factory-policy (Security/compliance)
+name: Policy & IaC Scan (OPA + NetworkPolicy + Gateway)
+on:
+  workflow_call: {}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - name: Run OPA checks on manifest, spec, NetworkPolicy, gateway
+        run: echo "Policy-owned OPA scan"

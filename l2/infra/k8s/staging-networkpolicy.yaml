@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: staging-agent-default-deny-no-prod
+  namespace: staging-factories
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: meta-factory-staging
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: staging-datastores
+      ports:
+        - protocol: TCP
+          port: 443
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: model-gateway-zdr
+      ports:
+        - protocol: TCP
+          port: 443

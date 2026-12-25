@@ -1,0 +1,16 @@
+schema: metafactory/data-contract/v1
+dataset: claims_enriched
+format: iceberg
+partition_by: [claim_date]
+freshness_slo: "06:00 local"
+primary_key: [claim_id]
+fields:
+  - { name: claim_id, type: VARCHAR, nullable: false }
+  - { name: claim_date, type: VARCHAR, nullable: false }
+  - { name: provider_id, type: VARCHAR, nullable: false }
+  - { name: provider_name, type: VARCHAR, nullable: false }
+  - { name: specialty, type: VARCHAR, nullable: false }
+  - { name: state, type: VARCHAR, nullable: false }
+  - { name: amount_usd, type: DOUBLE, nullable: false }
+  - { name: denial_code, type: VARCHAR, nullable: true }
+  - { name: denial_reason_redacted, type: VARCHAR, nullable: true }

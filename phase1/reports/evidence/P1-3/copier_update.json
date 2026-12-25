@@ -1,0 +1,28 @@
+{
+  "dry_run": {
+    "returncode": 0,
+    "dry_run": true,
+    "target_ref": "v1.4.0",
+    "stdout": "",
+    "stderr": "Updating to template version 1.4.0\n",
+    "files_changed_on_disk": false,
+    "l1_files_lost": [],
+    "locked_files_changed": [],
+    "conflicts": [],
+    "passed": true
+  },
+  "applied": {
+    "returncode": 0,
+    "dry_run": false,
+    "target_ref": "v1.4.0",
+    "stdout": "",
+    "stderr": "Updating to template version 1.4.0\n",
+    "files_changed_on_disk": true,
+    "l1_files_lost": [],
+    "locked_files_changed": [],
+    "conflicts": [],
+    "passed": true
+  },
+  "review_upgraded": true,
+  "l1_intact": true
+}

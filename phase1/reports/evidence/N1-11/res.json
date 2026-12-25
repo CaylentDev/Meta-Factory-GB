@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "supplychain_denies": [
+    "SC-002: Org Ruleset missing protected path '.copier-answers.yml' required by paths.rego"
+  ],
+  "network_denies": [],
+  "gateway_denies": [],
+  "violations": [
+    "SC-002: Org Ruleset missing protected path '.copier-answers.yml' required by paths.rego"
+  ]
+}

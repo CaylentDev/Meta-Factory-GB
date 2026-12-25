@@ -1,0 +1,55 @@
+{
+  "both_exist": true,
+  "batch_elt": {
+    "passed": false,
+    "violations": [
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.claude/agents/builder.md'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.copier-answers.yml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.factory-lock.yaml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.github/CODEOWNERS'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.github/workflows/factory-gates.yml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'REVIEW.md'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'bands.yaml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'devcontainer.json'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'platform/fixture-generator/config.yaml'"
+    ],
+    "actor": "factory-builder[bot]",
+    "changed_paths": [
+      ".copier-answers.yml",
+      ".factory-lock.yaml",
+      "REVIEW.md",
+      "bands.yaml",
+      ".claude/agents/builder.md",
+      "devcontainer.json",
+      ".github/CODEOWNERS",
+      ".github/workflows/factory-gates.yml",
+      "platform/fixture-generator/config.yaml"
+    ]
+  },
+  "rag_agent": {
+    "passed": false,
+    "violations": [
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.claude/agents/builder.md'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.copier-answers.yml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.factory-lock.yaml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.github/CODEOWNERS'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.github/workflows/factory-gates.yml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'REVIEW.md'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'bands.yaml'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'devcontainer.json'",
+      "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path 'platform/fixture-generator/config.yaml'"
+    ],
+    "actor": "factory-builder[bot]",
+    "changed_paths": [
+      ".copier-answers.yml",
+      ".factory-lock.yaml",
+      "REVIEW.md",
+      "bands.yaml",
+      ".claude/agents/builder.md",
+      "devcontainer.json",
+      ".github/CODEOWNERS",
+      ".github/workflows/factory-gates.yml",
+      "platform/fixture-generator/config.yaml"
+    ]
+  }
+}
