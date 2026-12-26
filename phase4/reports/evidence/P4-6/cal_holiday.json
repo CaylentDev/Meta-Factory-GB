@@ -1,0 +1,11 @@
+{
+  "breach": false,
+  "day_class": "holiday",
+  "median": 200.0,
+  "mad": 2.0,
+  "modified_z": 0.0,
+  "z_threshold": 3.5,
+  "history_used_count": 5,
+  "future_ignored_count": 1,
+  "reason": "within_calendar_band"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "metafactory/verify-all-report/v1",
+  "generated_at": "2026-12-25T23:15:28.100514-06:00",
+  "git_commit": "38fac4b88ba9eace890f5055d281912f2348e2bb",
+  "rego_module_count": 15,
+  "phases": {
+    "phase0": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "positive": 6,
+      "negative": 13
+    },
+    "phase1": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "positive": 7,
+      "negative": 14
+    },
+    "phase2": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "positive": 8,
+      "negative": 11
+    },
+    "phase3": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "positive": 10,
+      "negative": 11
+    },
+    "phase4": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "positive": 8,
+      "negative": 10
+    }
+  },
+  "pytest": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "totals": {
+    "passed": 98,
+    "failed": 0,
+    "total": 98
+  },
+  "exit_code": 0
+}

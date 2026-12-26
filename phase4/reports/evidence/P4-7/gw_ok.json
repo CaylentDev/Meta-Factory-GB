@@ -1,0 +1,28 @@
+{
+  "ok": [
+    200,
+    {
+      "response": {
+        "id": "msg_1",
+        "ok": true
+      },
+      "actual_cost_usd": 2.0,
+      "ledger": {
+        "spent_usd": 2.0,
+        "held_usd": 0.0,
+        "cap_usd": 10.0
+      }
+    }
+  ],
+  "refund": [
+    502,
+    {
+      "error": "upstream_failed_refunded: simulated upstream 500",
+      "ledger": {
+        "spent_usd": 2.0,
+        "held_usd": 0.0,
+        "cap_usd": 10.0
+      }
+    }
+  ]
+}

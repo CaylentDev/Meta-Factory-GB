@@ -1,0 +1,33 @@
+{
+  "miss": {
+    "passed": false,
+    "mapped": {
+      "AC-01": [
+        "evals/test_demo.py::test_ac01_only"
+      ]
+    },
+    "missing_acs": [
+      "AC-02",
+      "AC-03"
+    ],
+    "syntax_errors": [],
+    "violations": [
+      "AST-AC-002: acceptance criterion 'AC-02' has no test_acNN function",
+      "AST-AC-002: acceptance criterion 'AC-03' has no test_acNN function"
+    ]
+  },
+  "syn": {
+    "passed": false,
+    "mapped": {},
+    "missing_acs": [
+      "AC-01"
+    ],
+    "syntax_errors": [
+      "AST-AC-001: syntax error in evals/broken.py: invalid syntax (line 1)"
+    ],
+    "violations": [
+      "AST-AC-001: syntax error in evals/broken.py: invalid syntax (line 1)",
+      "AST-AC-002: acceptance criterion 'AC-01' has no test_acNN function"
+    ]
+  }
+}

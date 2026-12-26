@@ -1,0 +1,23 @@
+{
+  "pii": [
+    403,
+    {
+      "error": "blocked_by_dlp_or_inline_policy",
+      "violations": [
+        "GW-DLP-001: SSN detected at $.messages[0].content",
+        "GW-DLP-003: email address detected at $.messages[0].content"
+      ]
+    }
+  ],
+  "url": [
+    403,
+    {
+      "error": "blocked_by_dlp_or_inline_policy",
+      "violations": [
+        "GW-INLINE-001: external URL/file reference forbidden at $.messages[0].content[0].source.url",
+        "GW-INLINE-002: non-inline source type 'url' forbidden at $.messages[0].content[0].source",
+        "GW-INLINE-003: external reference field 'url' forbidden at $.messages[0].content[0].source"
+      ]
+    }
+  ]
+}

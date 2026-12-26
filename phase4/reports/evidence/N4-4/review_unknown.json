@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "unreviewed_files": [],
+  "graded_findings": [
+    {
+      "type": "brand-new-vuln",
+      "severity": "minor",
+      "file": "pipelines/a.py",
+      "line": 5,
+      "reported_severity": "minor",
+      "effective_severity": "blocker",
+      "known_type": false
+    }
+  ],
+  "violations": [
+    "REV-HARD-006: blocking finding (unknown finding type 'brand-new-vuln') at pipelines/a.py:5"
+  ]
+}

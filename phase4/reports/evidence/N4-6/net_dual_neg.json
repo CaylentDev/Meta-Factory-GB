@@ -1,0 +1,11 @@
+{
+  "no_prod": [
+    "DUAL-NET-002: production side missing Ingress NetworkPolicy (required to close staging pod startup race)"
+  ],
+  "stg_allowed": [
+    "DUAL-NET-004: production policy 'bad-prod' allows ingress from staging namespace 'staging-factories'"
+  ],
+  "wild": [
+    "DUAL-NET-005: production policy 'wild-prod' uses wildcard empty namespaceSelector allowing all namespaces"
+  ]
+}

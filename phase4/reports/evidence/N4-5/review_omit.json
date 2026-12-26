@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "unreviewed_files": [
+    "pipelines/b.py"
+  ],
+  "graded_findings": [],
+  "violations": [
+    "REV-HARD-002: changed file 'pipelines/b.py' omitted from files_reviewed"
+  ]
+}

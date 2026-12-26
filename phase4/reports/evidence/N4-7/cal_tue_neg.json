@@ -1,0 +1,14 @@
+{
+  "tuesday": {
+    "breach": true,
+    "day_class": "weekday",
+    "median": 1002.0,
+    "mad": 7.0,
+    "modified_z": 40.02,
+    "z_threshold": 3.5,
+    "history_used_count": 7,
+    "future_ignored_count": 1,
+    "reason": "robust_band_breach"
+  },
+  "future_rejected": true
+}

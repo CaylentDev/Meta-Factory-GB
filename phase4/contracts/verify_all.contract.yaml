@@ -1,0 +1,7 @@
+schema: metafactory/data-contract/v1
+dataset: unified_verification_report
+owner: l2-platform-team
+classification: internal
+required_phases: [phase0, phase1, phase2, phase3, phase4]
+required_rego_modules_min: 15
+max_skipped_tests: 0

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "unreviewed_files": [],
+  "graded_findings": [
+    {
+      "type": "style-nit",
+      "severity": "minor",
+      "file": "pipelines/a.py",
+      "line": 10,
+      "reported_severity": "minor",
+      "effective_severity": "minor",
+      "known_type": true
+    }
+  ],
+  "violations": []
+}

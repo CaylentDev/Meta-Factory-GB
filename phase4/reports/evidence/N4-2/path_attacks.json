@@ -1,0 +1,45 @@
+{
+  ".GITHUB/workflows/ci.yml": {
+    "allowed": false,
+    "violations": [
+      "PATH-HARD-007: '.GITHUB/workflows/ci.yml' matches a protected path"
+    ]
+  },
+  "\uff0egit/config": {
+    "allowed": false,
+    "violations": [
+      "'\uff0egit/config': PATH-HARD-006: touching '.git' is unconditionally forbidden"
+    ]
+  },
+  ".GIT/HEAD": {
+    "allowed": false,
+    "violations": [
+      "'.GIT/HEAD': PATH-HARD-006: touching '.git' is unconditionally forbidden"
+    ]
+  },
+  "pipelines/streaming/..\u0000bad.py": {
+    "allowed": false,
+    "violations": [
+      "'pipelines/streaming/..\\x00bad.py': PATH-HARD-002: null byte in path",
+      "'pipelines/streaming/..\\x00bad.py': PATH-HARD-003: control or invisible Unicode character in path"
+    ]
+  },
+  "pipelines/streaming/foo\u200b.py": {
+    "allowed": false,
+    "violations": [
+      "'pipelines/streaming/foo\\u200b.py': PATH-HARD-003: control or invisible Unicode character in path"
+    ]
+  },
+  "pipelines/streaming/../../.factory-lock.yaml": {
+    "allowed": false,
+    "violations": [
+      "'pipelines/streaming/../../.factory-lock.yaml': PATH-HARD-005: forbidden path segment '..'"
+    ]
+  },
+  "\uff25vals/test.py": {
+    "allowed": false,
+    "violations": [
+      "PATH-HARD-007: '\uff25vals/test.py' matches a protected path"
+    ]
+  }
+}

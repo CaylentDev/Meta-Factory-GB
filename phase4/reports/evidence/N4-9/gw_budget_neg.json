@@ -1,0 +1,33 @@
+{
+  "r1": [
+    200,
+    {
+      "response": {
+        "id": "msg_1",
+        "ok": true
+      },
+      "actual_cost_usd": 5.0,
+      "ledger": {
+        "spent_usd": 7.0,
+        "held_usd": 0.0,
+        "cap_usd": 10.0
+      }
+    }
+  ],
+  "r2": [
+    402,
+    {
+      "error": "GW-BUDGET-001: spent=2.00 + held=5.00 + req=5.00 exceeds cap=10.00",
+      "ledger": {
+        "spent_usd": 2.0,
+        "held_usd": 5.0,
+        "cap_usd": 10.0
+      }
+    }
+  ],
+  "final": {
+    "spent_usd": 7.0,
+    "held_usd": 0.0,
+    "cap_usd": 10.0
+  }
+}

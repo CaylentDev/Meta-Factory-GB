@@ -1,0 +1,241 @@
+{
+  "schema": "metafactory/phase4-verify-report/v1",
+  "generated_at": "2026-12-25T23:15:25.298680-06:00",
+  "git_commit": "38fac4b88ba9eace890f5055d281912f2348e2bb",
+  "harness": "grok-bot-research",
+  "toolchain": {
+    "python": "3.12.16",
+    "opa": "1.23.3",
+    "copier": "copier 9.19.2",
+    "duckdb": "2.0.1",
+    "pytest": "9.2.0"
+  },
+  "rego_module_count": 15,
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "positive": 8,
+    "negative": 10
+  },
+  "prior_files_unchanged": true,
+  "results": [
+    {
+      "id": "P4-1",
+      "type": "positive",
+      "invariant": "Strict YAML loader parses clean nested YAML accurately",
+      "gate": "STRICT_YAML",
+      "expected": "parsed",
+      "actual": "parsed",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-1/clean_yaml.json"
+      ]
+    },
+    {
+      "id": "P4-2",
+      "type": "positive",
+      "invariant": "Hardened path guard allows clean scoped path inside allowed_paths",
+      "gate": "PATH_HARD",
+      "expected": "allowed",
+      "actual": "allowed",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-2/path_ok.json"
+      ]
+    },
+    {
+      "id": "P4-3",
+      "type": "positive",
+      "invariant": "AST AC checker maps every required AC-NN to real test_acNN functions without executing untrusted code",
+      "gate": "AST_AC",
+      "expected": "all_mapped",
+      "actual": "all_mapped",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-3/ast_ok.json"
+      ]
+    },
+    {
+      "id": "P4-4",
+      "type": "positive",
+      "invariant": "Fail-closed review grader passes complete review with non-blocking known findings",
+      "gate": "REVIEW_HARD",
+      "expected": "passed",
+      "actual": "passed",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-4/review_ok.json"
+      ]
+    },
+    {
+      "id": "P4-5",
+      "type": "positive",
+      "invariant": "Dual-sided staging egress + production ingress NetworkPolicies pass network_dual.rego",
+      "gate": "NET_DUAL/OPA",
+      "expected": "allowed",
+      "actual": "allowed",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-5/net_dual_ok.json"
+      ]
+    },
+    {
+      "id": "P4-6",
+      "type": "positive",
+      "invariant": "Calendar-aware maintain band keeps holiday dip quiet and ignores future dates",
+      "gate": "MAINTAIN_CAL",
+      "expected": "quiet_holiday",
+      "actual": "quiet_holiday",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-6/cal_holiday.json"
+      ]
+    },
+    {
+      "id": "P4-7",
+      "type": "positive",
+      "invariant": "Live AF_UNIX model gateway serves clean request, settles actual spend, and refunds on upstream error",
+      "gate": "GATEWAY/UNIX",
+      "expected": "200_and_refund",
+      "actual": "200_and_refund",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-7/gw_ok.json"
+      ]
+    },
+    {
+      "id": "P4-8",
+      "type": "positive",
+      "invariant": "All 296 tracked Phase 0-3 baseline source files remain byte-identical",
+      "gate": "BASELINE",
+      "expected": "0_drifted",
+      "actual": "0_drifted",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/P4-8/baseline_check.json"
+      ]
+    },
+    {
+      "id": "N4-1",
+      "type": "negative",
+      "invariant": "Strict YAML loader rejects duplicate keys at both top-level and nested mappings",
+      "gate": "STRICT_YAML",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-1/dup_keys.json"
+      ]
+    },
+    {
+      "id": "N4-2",
+      "type": "negative",
+      "invariant": "Hardened path guard blocks mixed-case, NFKC lookalikes, null bytes, control/invisible chars, traversal, and .git",
+      "gate": "PATH_HARD",
+      "expected": "all_7_blocked",
+      "actual": "all_7_blocked",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-2/path_attacks.json"
+      ]
+    },
+    {
+      "id": "N4-3",
+      "type": "negative",
+      "invariant": "AST AC checker rejects missing test_acNN functions and syntax-broken test files",
+      "gate": "AST_AC",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-3/ast_neg.json"
+      ]
+    },
+    {
+      "id": "N4-4",
+      "type": "negative",
+      "invariant": "Fail-closed review grader promotes unknown finding type to blocker even if reported as minor",
+      "gate": "REVIEW_HARD",
+      "expected": "blocked",
+      "actual": "blocked",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-4/review_unknown.json"
+      ]
+    },
+    {
+      "id": "N4-5",
+      "type": "negative",
+      "invariant": "Fail-closed review grader rejects reviews omitting any changed PR file from files_reviewed",
+      "gate": "REVIEW_HARD",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-5/review_omit.json"
+      ]
+    },
+    {
+      "id": "N4-6",
+      "type": "negative",
+      "invariant": "network_dual.rego rejects missing prod ingress policy, staging-allowing prod ingress, and wildcard namespaceSelector",
+      "gate": "NET_DUAL/OPA",
+      "expected": "all_3_rejected",
+      "actual": "all_3_rejected",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-6/net_dual_neg.json"
+      ]
+    },
+    {
+      "id": "N4-7",
+      "type": "negative",
+      "invariant": "Same dip on a normal Tuesday breaches despite historical outlier, and strict mode rejects future-date leakage",
+      "gate": "MAINTAIN_CAL",
+      "expected": "breach_and_no_leak",
+      "actual": "breach_and_no_leak",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-7/cal_tue_neg.json"
+      ]
+    },
+    {
+      "id": "N4-8",
+      "type": "negative",
+      "invariant": "Live AF_UNIX model gateway blocks PII payloads (DLP) and external URL/file references (inline-only)",
+      "gate": "GATEWAY/DLP",
+      "expected": "both_403",
+      "actual": "both_403",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-8/gw_dlp_neg.json"
+      ]
+    },
+    {
+      "id": "N4-9",
+      "type": "negative",
+      "invariant": "Live AF_UNIX gateway atomic ledger blocks concurrent overspend (exactly one 200 and one 402)",
+      "gate": "GATEWAY/BUDGET",
+      "expected": "200_and_402",
+      "actual": "[200, 402]",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-9/gw_budget_neg.json"
+      ]
+    },
+    {
+      "id": "N4-10",
+      "type": "negative",
+      "invariant": "Missing OPA binary fails closed on network_dual.rego evaluation",
+      "gate": "FAIL_CLOSED",
+      "expected": "fail_closed",
+      "actual": "fail_closed",
+      "status": "pass",
+      "evidence": [
+        "phase4/reports/evidence/N4-10/fail_closed.json"
+      ]
+    }
+  ],
+  "exit_code": 0
+}

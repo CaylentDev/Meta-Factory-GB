@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://metafactory.local/schemas/verify-phase4-report-v1.schema.json",
+  "title": "Meta-Factory Phase 4 Hardening Verification Report",
+  "type": "object",
+  "required": [
+    "schema",
+    "generated_at",
+    "git_commit",
+    "harness",
+    "toolchain",
+    "rego_module_count",
+    "summary",
+    "prior_files_unchanged",
+    "results",
+    "exit_code"
+  ],
+  "properties": {
+    "schema": {
+      "const": "metafactory/phase4-verify-report/v1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "git_commit": {
+      "type": "string"
+    },
+    "harness": {
+      "type": "string"
+    },
+    "toolchain": {
+      "type": "object",
+      "required": [
+        "python",
+        "opa",
+        "copier",
+        "duckdb",
+        "pytest"
+      ]
+    },
+    "rego_module_count": {
+      "type": "integer",
+      "minimum": 15
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total",
+        "passed",
+        "failed",
+        "positive",
+        "negative"
+      ]
+    },
+    "prior_files_unchanged": {
+      "type": "boolean"
+    },
+    "results": {
+      "type": "array"
+    },
+    "exit_code": {
+      "type": "integer"
+    }
+  }
+}
