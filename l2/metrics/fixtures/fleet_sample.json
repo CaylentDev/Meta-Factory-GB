@@ -1,0 +1,129 @@
+{
+  "period": "2027-W03",
+  "changes": [
+    {
+      "factory": "factory-claims-analytics",
+      "profile": "batch-elt",
+      "spec_approved_at": "2027-01-12T08:00:00Z",
+      "staging_proven_at": "2027-01-12T10:00:00Z",
+      "reached_staging": true,
+      "human_repair_required": false,
+      "human_gate_reviewed": true,
+      "approved_without_rework": true
+    },
+    {
+      "factory": "factory-policy-assistant",
+      "profile": "rag-agent",
+      "spec_approved_at": "2027-01-12T09:00:00Z",
+      "staging_proven_at": "2027-01-12T13:00:00Z",
+      "reached_staging": true,
+      "human_repair_required": false,
+      "human_gate_reviewed": true,
+      "approved_without_rework": true
+    },
+    {
+      "factory": "factory-events",
+      "profile": "streaming",
+      "spec_approved_at": "2027-01-13T08:00:00Z",
+      "staging_proven_at": "2027-01-13T11:00:00Z",
+      "reached_staging": true,
+      "human_repair_required": true,
+      "human_gate_reviewed": true,
+      "approved_without_rework": false
+    },
+    {
+      "factory": "factory-customer-features",
+      "profile": "feature-pipeline",
+      "spec_approved_at": "2027-01-14T08:00:00Z",
+      "staging_proven_at": "2027-01-14T11:00:00Z",
+      "reached_staging": true,
+      "human_repair_required": false,
+      "human_gate_reviewed": true,
+      "approved_without_rework": true
+    },
+    {
+      "factory": "factory-risk-model",
+      "profile": "ml-training",
+      "spec_approved_at": "2027-01-15T08:00:00Z",
+      "staging_proven_at": "2027-01-15T11:00:00Z",
+      "reached_staging": true,
+      "human_repair_required": false,
+      "human_gate_reviewed": true,
+      "approved_without_rework": true
+    }
+  ],
+  "prod_deployments": [
+    {
+      "factory": "factory-claims-analytics",
+      "post_staging_defect": false
+    },
+    {
+      "factory": "factory-policy-assistant",
+      "post_staging_defect": false
+    },
+    {
+      "factory": "factory-events",
+      "post_staging_defect": true
+    },
+    {
+      "factory": "factory-customer-features",
+      "post_staging_defect": false
+    },
+    {
+      "factory": "factory-risk-model",
+      "post_staging_defect": false
+    }
+  ],
+  "l2_upgrades": [
+    {
+      "factory": "factory-claims-analytics",
+      "l2_released_at": "2027-01-10T00:00:00Z",
+      "child_upgraded_at": "2027-01-10T12:00:00Z"
+    },
+    {
+      "factory": "factory-events",
+      "l2_released_at": "2027-01-10T00:00:00Z",
+      "child_upgraded_at": "2027-01-11T00:00:00Z"
+    }
+  ],
+  "rollbacks": [
+    {
+      "factory": "factory-events",
+      "succeeded": true
+    },
+    {
+      "factory": "factory-policy-assistant",
+      "succeeded": true
+    },
+    {
+      "factory": "factory-risk-model",
+      "succeeded": true
+    },
+    {
+      "factory": "factory-customer-features",
+      "succeeded": false
+    }
+  ],
+  "cost_records": [
+    {
+      "factory": "factory-claims-analytics",
+      "total_usd": 14
+    },
+    {
+      "factory": "factory-policy-assistant",
+      "total_usd": 22
+    },
+    {
+      "factory": "factory-events",
+      "total_usd": 18
+    },
+    {
+      "factory": "factory-customer-features",
+      "total_usd": 16
+    },
+    {
+      "factory": "factory-risk-model",
+      "total_usd": 25
+    }
+  ]
+}

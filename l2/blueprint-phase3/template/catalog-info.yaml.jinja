@@ -1,0 +1,22 @@
+# Optional Backstage IDP Component Descriptor (Section 7 / FR-9)
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: factory-{{ factory_name }}
+  description: "Meta-Factory child factory ({{ domain_profile }}) owned by {{ owner }}"
+  annotations:
+    metafactory.io/blueprint-name: {{ blueprint_name }}
+    metafactory.io/blueprint-version: "{{ blueprint_version }}"
+    metafactory.io/domain-profile: {{ domain_profile }}
+    metafactory.io/data-classification: {{ data_classification }}
+    metafactory.io/risk-tier: {{ risk_tier }}
+    metafactory.io/cost-center: {{ cost_center }}
+  tags:
+    - metafactory
+    - {{ domain_profile }}
+    - {{ data_classification }}
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/{{ owner }}
+  system: system:default/metafactory-fleet

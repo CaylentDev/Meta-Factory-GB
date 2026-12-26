@@ -1,0 +1,27 @@
+{
+  "batch-elt": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-claims-analytics"
+  },
+  "rag-agent": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-policy-assistant"
+  },
+  "streaming": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-events"
+  },
+  "feature-pipeline": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-customer-features"
+  },
+  "ml-training": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-risk-model"
+  }
+}

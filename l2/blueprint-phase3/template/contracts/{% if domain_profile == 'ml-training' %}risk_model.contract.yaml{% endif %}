@@ -1,0 +1,11 @@
+schema: metafactory/model-contract/v1
+model: risk-model
+owner: applied-ml-team
+classification: regulated
+thresholds:
+  min_val_accuracy: 0.85
+  min_val_f1: 0.85
+  max_regression_tolerance: 0.02
+leakage_guard:
+  entity_disjoint_split: true
+  forbid_target_in_features: true

@@ -1,0 +1,22 @@
+{
+  "factory_name": "factory-events",
+  "profile": "streaming",
+  "decision": "allow",
+  "allow": true,
+  "gates_weakened": false,
+  "block_reasons": [],
+  "flag_reasons": [],
+  "evaluated_input": {
+    "factory_name": "factory-events",
+    "profile": "streaming",
+    "change_cost_usd": 18.5,
+    "factory_budget_usd_per_change": 25.0,
+    "factory_monthly_spend_usd": 210.0,
+    "factory_monthly_cap_usd": 650.0,
+    "fleet_monthly_spend_usd": 1800.0,
+    "fleet_monthly_cap_usd": 5000.0,
+    "flag_warning_ratio": 0.85,
+    "runaway_change_multiplier": 2.0,
+    "requested_gate_relaxations": []
+  }
+}

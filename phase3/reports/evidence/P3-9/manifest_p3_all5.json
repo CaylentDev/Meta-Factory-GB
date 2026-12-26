@@ -1,0 +1,22 @@
+{
+  "batch-elt": {
+    "passed": true,
+    "violations": []
+  },
+  "rag-agent": {
+    "passed": true,
+    "violations": []
+  },
+  "streaming": {
+    "passed": true,
+    "violations": []
+  },
+  "feature-pipeline": {
+    "passed": true,
+    "violations": []
+  },
+  "ml-training": {
+    "passed": true,
+    "violations": []
+  }
+}

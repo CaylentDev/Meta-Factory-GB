@@ -1,0 +1,8 @@
+schema: metafactory/orchestration-assets/v1
+profile: ml-training
+assets:
+  - name: risk_model_artifact
+    type: ml_model
+    contract: contracts/risk_model.contract.yaml
+  - name: mlflow_run_metadata
+    type: experiment_lineage

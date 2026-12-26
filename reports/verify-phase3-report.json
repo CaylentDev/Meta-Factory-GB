@@ -1,0 +1,374 @@
+{
+  "schema": "metafactory/phase3-verify-report/v1",
+  "generated_at": "2026-12-25T21:36:01.056155-06:00",
+  "git_commit": "ef6dbec4857f678b75efde69f2d9050a6138cffa",
+  "harness": "grok-bot-research",
+  "toolchain": {
+    "python": "3.12.16",
+    "opa": "1.23.3",
+    "copier": "copier 9.19.2",
+    "duckdb": "2.0.1",
+    "pytest": "9.2.0"
+  },
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "positive": 10,
+    "negative": 11
+  },
+  "prior_regressions": {
+    "phase0": {
+      "passed": 19,
+      "failed": 0,
+      "total": 19
+    },
+    "phase1": {
+      "passed": 21,
+      "failed": 0,
+      "total": 21
+    },
+    "phase2": {
+      "passed": 19,
+      "failed": 0,
+      "total": 19
+    }
+  },
+  "prior_files_unchanged": true,
+  "results": [
+    {
+      "id": "P3-1",
+      "type": "positive",
+      "invariant": "streaming factory stamped via copier copy passes smoke, schema-evolution/DLQ/late-event/latency/PII evals, and SBOM",
+      "gate": "PROFILE/STREAM",
+      "expected": "all_pass",
+      "actual": "all_pass",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-1/streaming_stamp.json"
+      ],
+      "blueprint_refs": [
+        "7",
+        "4.3"
+      ]
+    },
+    {
+      "id": "P3-2",
+      "type": "positive",
+      "invariant": "feature-pipeline factory stamped via copier copy passes point-in-time join, skew, null-rate, freshness evals, and SBOM",
+      "gate": "PROFILE/FEAT",
+      "expected": "all_pass",
+      "actual": "all_pass",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-2/feature_stamp.json"
+      ],
+      "blueprint_refs": [
+        "7",
+        "4.3"
+      ]
+    },
+    {
+      "id": "P3-3",
+      "type": "positive",
+      "invariant": "ml-training factory stamped via copier copy passes leakage guard, metric threshold/regression, MLflow lineage, and SBOM",
+      "gate": "PROFILE/ML",
+      "expected": "all_pass",
+      "actual": "all_pass",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-3/ml_stamp.json"
+      ],
+      "blueprint_refs": [
+        "7",
+        "4.3"
+      ]
+    },
+    {
+      "id": "P3-4",
+      "type": "positive",
+      "invariant": "Full-tier 5 profiles x 3 runs (15 runs) passes on valid Phase 3 blueprint with non-regressing pass@3",
+      "gate": "FULL_TIER_5X3",
+      "expected": "15_runs_pass",
+      "actual": "15_runs_pass",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-4/full_tier_5x3.json"
+      ],
+      "blueprint_refs": [
+        "5.4",
+        "7"
+      ]
+    },
+    {
+      "id": "P3-5",
+      "type": "positive",
+      "invariant": "Fleet metrics aggregator computes all 7 Section 7 measures accurately and reports insufficient_data on missing inputs",
+      "gate": "METRICS",
+      "expected": "exact_7_and_insuff",
+      "actual": "exact_7_and_insuff",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-5/fleet_metrics.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "P3-6",
+      "type": "positive",
+      "invariant": "Within-budget factory and fleet usage is allowed by cost.rego with gates_weakened=false",
+      "gate": "COST/OPA",
+      "expected": "allow",
+      "actual": "allow",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-6/cost_allow.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "P3-7",
+      "type": "positive",
+      "invariant": "Compliance evidence packs for all 5 profiles pass compliance.rego completeness and SHA-256 verification",
+      "gate": "COMPLIANCE/OPA",
+      "expected": "all_5_valid",
+      "actual": "all_5_valid",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-7/evidence_packs.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "P3-8",
+      "type": "positive",
+      "invariant": "Stamped Backstage catalog-info.yaml validates against backstage-catalog-v1.schema.json for all 5 profiles",
+      "gate": "BACKSTAGE",
+      "expected": "all_5_valid",
+      "actual": "all_5_valid",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-8/backstage_valid.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "P3-9",
+      "type": "positive",
+      "invariant": "Phase 3 manifest validation (manifest_phase3.rego) accepts all 5 v1.0 domain profiles",
+      "gate": "MANIFEST_P3",
+      "expected": "all_5_accepted",
+      "actual": "all_5_accepted",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-9/manifest_p3_all5.json"
+      ],
+      "blueprint_refs": [
+        "2",
+        "7"
+      ]
+    },
+    {
+      "id": "P3-10",
+      "type": "positive",
+      "invariant": "Phase 0 (19/19), Phase 1 (21/21), and Phase 2 (19/19) remain green and all 192 baseline files are byte-identical",
+      "gate": "REGRESSION",
+      "expected": "19_21_19_unchanged",
+      "actual": "19_21_19_unchanged",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/P3-10/prior_regressions.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N3-1",
+      "type": "negative",
+      "invariant": "Unknown domain_profile is rejected by Phase 3 manifest validation",
+      "gate": "MANIFEST_P3",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-1/unknown_profile.json"
+      ],
+      "blueprint_refs": [
+        "2",
+        "7"
+      ]
+    },
+    {
+      "id": "N3-2",
+      "type": "negative",
+      "invariant": "streaming manifest remains rejected by Phase 1 manifest_phase1.rego (Phase 1 N1-2 compatibility preserved)",
+      "gate": "COMPAT/P1",
+      "expected": "rejected_p1",
+      "actual": "rejected_p1",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-2/streaming_p1_reject.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N3-3",
+      "type": "negative",
+      "invariant": "Out-of-menu module on new profile and regulated+masked staging_data are both rejected",
+      "gate": "MANIFEST_P3",
+      "expected": "both_rejected",
+      "actual": "both_rejected",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-3/mod_and_reg.json"
+      ],
+      "blueprint_refs": [
+        "4.3",
+        "7"
+      ]
+    },
+    {
+      "id": "N3-4",
+      "type": "negative",
+      "invariant": "Seeded defects (breaking schema not DLQ'd, future-leaking PIT join, train/val leakage) fail their profile evals",
+      "gate": "PROFILE_EVALS",
+      "expected": "all_3_caught",
+      "actual": "all_3_caught",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-4/seeded_defects.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N3-5",
+      "type": "negative",
+      "invariant": "pass@3 regression on ml-training and over-budget 5x3 projection both block Full tier with profiles_skipped=0",
+      "gate": "FULL_TIER_5X3",
+      "expected": "both_blocked",
+      "actual": "both_blocked",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-5/full_tier_neg.json"
+      ],
+      "blueprint_refs": [
+        "5.4",
+        "7"
+      ]
+    },
+    {
+      "id": "N3-6",
+      "type": "negative",
+      "invariant": "Over-budget factory/fleet usage is flagged or blocked by cost.rego, and gate-relaxation requests are unconditionally blocked",
+      "gate": "COST/OPA",
+      "expected": "blocked_or_flagged",
+      "actual": "blocked_or_flagged",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-6/cost_neg.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N3-7",
+      "type": "negative",
+      "invariant": "Compliance evidence pack missing required artifact or approval stage is rejected by compliance.rego",
+      "gate": "COMPLIANCE/OPA",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-7/pack_missing.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N3-8",
+      "type": "negative",
+      "invariant": "Modified file (SHA-256 mismatch) and unlisted extra file in evidence pack are both detected and rejected",
+      "gate": "COMPLIANCE/TAMPER",
+      "expected": "tamper_detected",
+      "actual": "tamper_detected",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-8/pack_tamper.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N3-9",
+      "type": "negative",
+      "invariant": "Invalid Backstage catalog-info.yaml is rejected by backstage-catalog-v1.schema.json",
+      "gate": "BACKSTAGE",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-9/backstage_invalid.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N3-10",
+      "type": "negative",
+      "invariant": "Protected-path edits (.factory-lock.yaml, .github/workflows/) by factory-builder[bot] in new-profile factory are blocked",
+      "gate": "PATHS/OPA",
+      "expected": "blocked",
+      "actual": "blocked",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-10/protected_paths.json"
+      ],
+      "blueprint_refs": [
+        "4.3",
+        "7"
+      ]
+    },
+    {
+      "id": "N3-11",
+      "type": "negative",
+      "invariant": "Missing OPA, Copier, cost budget config, or Phase 3 profile registry fails closed",
+      "gate": "FAIL_CLOSED",
+      "expected": "fail_closed",
+      "actual": "fail_closed",
+      "status": "pass",
+      "evidence": [
+        "phase3/reports/evidence/N3-11/fail_closed.json"
+      ],
+      "blueprint_refs": [
+        "5.2",
+        "7"
+      ]
+    }
+  ],
+  "stand_ins": [
+    "synthetic-jsonl-and-duckdb-for-kafka-flink-streaming-broker",
+    "duckdb-tables-for-offline-and-online-feature-store",
+    "pure-python-gd-and-json-for-mlflow-tracking-server",
+    "descriptor-and-json-schema-for-backstage-idp-portal",
+    "metered-fixture-records-for-fleet-metrics-and-cost-usage",
+    "unsigned-local-for-cosign-signed-evidence-packs"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,20 @@
+{
+  "modified": {
+    "passed": false,
+    "violations": [
+      "COMP-003: tamper detected for 'drift-status.json' (expected 8338c8174fbe43616908e27d9d15322c168eccf7b154780631628183c62e752d, got feb19989baf14e43fab1630f11f7294d39b167dc8b047761f6ff4a0b970f8dfe)"
+    ],
+    "artifact_count": 8,
+    "unlisted_files": []
+  },
+  "extra": {
+    "passed": false,
+    "violations": [
+      "COMP-004: unlisted file 'rogue-note.txt' found in evidence pack directory"
+    ],
+    "artifact_count": 9,
+    "unlisted_files": [
+      "rogue-note.txt"
+    ]
+  }
+}

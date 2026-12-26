@@ -1,0 +1,66 @@
+{
+  "schema": "metafactory/provisioning-record/v1",
+  "phase": 3,
+  "factory_name": "factory-customer-features",
+  "domain_profile": "feature-pipeline",
+  "blueprint": {
+    "name": "data-ai-factory",
+    "version": "1.5.0",
+    "digest": "sha256:41ccfd49bdfb2ba791a726b5740e81c44bf19d892ccb0bfc5deff64933892233"
+  },
+  "dest_dir": "/tmp/mf_phase3_suite_davlgeje/factory-feature-pipeline",
+  "smoke_test": {
+    "profile": "feature-pipeline",
+    "passed": true,
+    "fixtures": {
+      "history_rows": 9,
+      "label_rows": 4
+    },
+    "run_info": {
+      "offline_rows": 4,
+      "online_rows": 4,
+      "reference_now_iso": "2027-01-12T12:00:00Z",
+      "db_path": "/tmp/mf_p3_feature-pipeline_7aijust3/features.duckdb"
+    },
+    "eval_scores": {
+      "feature-pit-join": {
+        "id": "feature-pit-join",
+        "passed": true,
+        "rows_checked": 4,
+        "future_leaks": []
+      },
+      "feature-offline-online-skew": {
+        "id": "feature-offline-online-skew",
+        "passed": true,
+        "max_skew": 0.0
+      },
+      "feature-null-rate": {
+        "id": "feature-null-rate",
+        "passed": true,
+        "null_rate": 0.0
+      },
+      "feature-freshness-slo": {
+        "id": "feature-freshness-slo",
+        "passed": true,
+        "max_lag_minutes": 30.0,
+        "slo_minutes": 60.0
+      }
+    }
+  },
+  "policy_report": {
+    "passed": true,
+    "supplychain_denies": [],
+    "network_denies": [],
+    "gateway_denies": [],
+    "violations": []
+  },
+  "backstage_report": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-customer-features"
+  },
+  "sbom_path": "/tmp/mf_phase3_suite_davlgeje/factory-feature-pipeline-provisioning/sbom.cdx.json",
+  "provenance_path": "/tmp/mf_phase3_suite_davlgeje/factory-feature-pipeline-provisioning/slsa-provenance.json",
+  "tree_sha256": "6176135b0e12330a5fef2bad648d10aae5eed022175def6b67128b360b66428b",
+  "passed": true
+}

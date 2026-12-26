@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "violations": [
+    "P1-MANIFEST-001: domain_profile 'streaming' is not supported by Phase 1 blueprint (supported: batch-elt, rag-agent)"
+  ]
+}

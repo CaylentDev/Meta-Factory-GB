@@ -1,0 +1,15 @@
+{
+  "bad_mod": {
+    "passed": false,
+    "violations": [
+      "P3-MANIFEST-002: module 'trainer-reproducible' is outside the bounded menu for profile 'streaming'"
+    ]
+  },
+  "bad_reg": {
+    "passed": false,
+    "violations": [
+      "MANIFEST-001: regulated data_classification mandates staging_data: synthetic (masked requires recorded policy_owner exception and zdr_endpoint_active: true)",
+      "P3-MANIFEST-005: regulated data_classification requires staging_data: synthetic"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "missing_art": {
+    "passed": false,
+    "violations": [
+      "COMP-002: required compliance artifact 'sbom.cdx.json' is missing from evidence pack",
+      "COMP-003: tamper detected for 'sbom.cdx.json' (expected b229488f9e7c2f2c1cdcd0caff825ab112c0bafc4741bf858aef478cc8b8e5ac, got )"
+    ],
+    "artifact_count": 7,
+    "unlisted_files": []
+  },
+  "missing_gate": {
+    "passed": false,
+    "violations": [
+      "COMP-005: required gate/approval stage 'G1' missing from gate-approvals.json",
+      "COMP-005: required gate/approval stage 'G2' missing from gate-approvals.json",
+      "COMP-005: required gate/approval stage 'G3' missing from gate-approvals.json",
+      "COMP-005: required gate/approval stage 'G4' missing from gate-approvals.json",
+      "COMP-005: required gate/approval stage 'G5' missing from gate-approvals.json",
+      "COMP-005: required gate/approval stage 'human_merge' missing from gate-approvals.json",
+      "COMP-005: required gate/approval stage 'human_prod' missing from gate-approvals.json"
+    ],
+    "artifact_count": 8,
+    "unlisted_files": []
+  }
+}

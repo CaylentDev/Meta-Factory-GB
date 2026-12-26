@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "violations": [
+    "SCHEMA-MANIFEST: 'quantum-etl' is not one of ['batch-elt', 'streaming', 'feature-pipeline', 'rag-agent', 'ml-training']"
+  ]
+}

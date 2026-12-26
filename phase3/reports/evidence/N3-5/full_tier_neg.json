@@ -1,0 +1,100 @@
+{
+  "regression": {
+    "tier": "full-phase3",
+    "status": "failed",
+    "passed": false,
+    "candidate_ref": null,
+    "candidate_digest": "sha256:41ccfd49bdfb2ba791a726b5740e81c44bf19d892ccb0bfc5deff64933892233",
+    "profiles_evaluated": 5,
+    "total_runs": 15,
+    "profiles_skipped": 0,
+    "projected_model_spend_usd": 24.0,
+    "projected_ci_minutes": 55.0,
+    "budget_cap": {
+      "max_model_spend_usd": 50.0,
+      "max_ci_minutes": 90.0
+    },
+    "policy_owner_budget_override": false,
+    "violations": [
+      "FULL-PASS3-REGRESSION[ml-training]: candidate pass@3=2/3 < previous=3/3"
+    ],
+    "profile_scores": {
+      "batch-elt": {
+        "deterministic_passed": true,
+        "runs": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 3,
+        "previous_pass_at_3": 3,
+        "regressed": false
+      },
+      "rag-agent": {
+        "deterministic_passed": true,
+        "runs": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 3,
+        "previous_pass_at_3": 3,
+        "regressed": false
+      },
+      "streaming": {
+        "deterministic_passed": true,
+        "runs": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 3,
+        "previous_pass_at_3": 3,
+        "regressed": false
+      },
+      "feature-pipeline": {
+        "deterministic_passed": true,
+        "runs": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 3,
+        "previous_pass_at_3": 3,
+        "regressed": false
+      },
+      "ml-training": {
+        "deterministic_passed": true,
+        "runs": [
+          true,
+          false,
+          true
+        ],
+        "pass_at_3": 2,
+        "previous_pass_at_3": 3,
+        "regressed": true
+      }
+    }
+  },
+  "budget": {
+    "tier": "full-phase3",
+    "status": "blocked_budget",
+    "passed": false,
+    "candidate_ref": null,
+    "candidate_digest": "sha256:41ccfd49bdfb2ba791a726b5740e81c44bf19d892ccb0bfc5deff64933892233",
+    "profiles_evaluated": 0,
+    "total_runs": 0,
+    "profiles_skipped": 0,
+    "projected_model_spend_usd": 99.0,
+    "projected_ci_minutes": 140.0,
+    "budget_cap": {
+      "max_model_spend_usd": 50.0,
+      "max_ci_minutes": 90.0
+    },
+    "policy_owner_budget_override": false,
+    "violations": [
+      "FULL-BUDGET-001: projected spend (USD 99.00, 140.0m) exceeds policy cap (USD 50.00, 90.0m); blocking without skipping profiles"
+    ],
+    "profile_scores": {}
+  }
+}

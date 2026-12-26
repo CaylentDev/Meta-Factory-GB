@@ -1,0 +1,17 @@
+"""Eval: zero raw SSN or email PII in stream_events_out or logs."""
+from __future__ import annotations
+
+import re
+import duckdb
+
+SSN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def evaluate(db_path: str, dlq_records: list[dict], run_info: dict, log_text: str) -> dict:
+    con = duckdb.connect(db_path, read_only=True)
+    notes = [r[0] for r in con.execute("SELECT note FROM stream_events_out").fetchall()]
+    con.close()
+    blob = "\n".join(notes) + "\n" + log_text
+    leaks = SSN_RE.findall(blob) + EMAIL_RE.findall(blob)
+    return {"id": "pii-negative", "passed": len(leaks) == 0, "leaks": leaks}

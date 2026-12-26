@@ -1,0 +1,20 @@
+schema: metafactory/profile-registry/v1
+phase: 3
+blueprint_dir: l2/blueprint-phase3
+blueprint_version: "1.5.0"
+profiles:
+  batch-elt:
+    enabled: true
+    benchmark_manifest: l2/manifests/claims-analytics.batch-elt.yaml
+  rag-agent:
+    enabled: true
+    benchmark_manifest: l2/manifests/policy-assistant.rag-agent.yaml
+  streaming:
+    enabled: true
+    benchmark_manifest: l2/manifests/events.streaming.yaml
+  feature-pipeline:
+    enabled: true
+    benchmark_manifest: l2/manifests/customer-features.feature-pipeline.yaml
+  ml-training:
+    enabled: true
+    benchmark_manifest: l2/manifests/risk-model.ml-training.yaml

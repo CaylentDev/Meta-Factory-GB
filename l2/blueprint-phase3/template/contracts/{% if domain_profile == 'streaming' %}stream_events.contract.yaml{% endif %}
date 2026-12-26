@@ -1,0 +1,11 @@
+schema: metafactory/data-contract/v1
+dataset: stream_events_out
+owner: streaming-platform-team
+classification: confidential
+watermark:
+  allowed_lateness_seconds: 300
+schema_evolution:
+  additive_optional_fields: allow
+  breaking_changes: route_to_dlq
+slo:
+  p95_latency_ms: 50.0

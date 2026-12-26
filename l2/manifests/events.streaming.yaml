@@ -1,0 +1,42 @@
+apiVersion: metafactory/v1
+kind: FactoryManifest
+metadata:
+  name: events
+  owner: streaming-platform-team
+  cost_center: CC-3010
+spec:
+  blueprint:
+    name: data-ai-factory
+    version: "1.5.0"
+  domain_profile: streaming
+  modules:
+    - ingestion-stream
+    - schema-registry
+    - stream-processor
+    - dlq-handler
+    - watermark-late-events
+    - dlp-pii-guard
+    - lineage-openlineage
+  runtime:
+    containers: oci
+    orchestrator: dagster
+    table_format: iceberg
+    compute: kubernetes
+  targets:
+    environments: [staging, production]
+    staging_data: synthetic
+  governance:
+    data_classification: confidential
+    risk_tier: standard
+    policies: [pii-handling, schema-evolution, separation-of-duties]
+    approvers:
+      spec_owner: events-product-owner
+      policy_owners: [privacy-officer]
+      code_owners: streaming-engineers
+      release_manager: streaming-release-manager
+  agents:
+    model_provider: anthropic
+    budget_usd_per_change: 25
+    max_autonomous_iterations: 6
+  evals:
+    required: [stream-schema-evolution, stream-dlq-routing, stream-late-events, stream-latency-slo, pii-negative]

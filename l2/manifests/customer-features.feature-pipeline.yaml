@@ -1,0 +1,42 @@
+apiVersion: metafactory/v1
+kind: FactoryManifest
+metadata:
+  name: customer-features
+  owner: ml-data-platform-team
+  cost_center: CC-3020
+spec:
+  blueprint:
+    name: data-ai-factory
+    version: "1.5.0"
+  domain_profile: feature-pipeline
+  modules:
+    - feature-offline-store
+    - feature-online-store
+    - pit-join-engine
+    - feature-skew-monitor
+    - data-quality
+    - lineage-openlineage
+    - orchestrator-dagster
+  runtime:
+    containers: oci
+    orchestrator: dagster
+    table_format: iceberg
+    compute: kubernetes
+  targets:
+    environments: [staging, production]
+    staging_data: synthetic
+  governance:
+    data_classification: confidential
+    risk_tier: standard
+    policies: [pii-handling, point-in-time-correctness, separation-of-duties]
+    approvers:
+      spec_owner: features-product-owner
+      policy_owners: [privacy-officer]
+      code_owners: feature-store-engineers
+      release_manager: features-release-manager
+  agents:
+    model_provider: anthropic
+    budget_usd_per_change: 25
+    max_autonomous_iterations: 6
+  evals:
+    required: [feature-pit-join, feature-offline-online-skew, feature-null-rate, feature-freshness-slo]

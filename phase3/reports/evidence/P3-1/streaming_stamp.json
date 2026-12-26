@@ -1,0 +1,79 @@
+{
+  "schema": "metafactory/provisioning-record/v1",
+  "phase": 3,
+  "factory_name": "factory-events",
+  "domain_profile": "streaming",
+  "blueprint": {
+    "name": "data-ai-factory",
+    "version": "1.5.0",
+    "digest": "sha256:41ccfd49bdfb2ba791a726b5740e81c44bf19d892ccb0bfc5deff64933892233"
+  },
+  "dest_dir": "/tmp/mf_phase3_suite_davlgeje/factory-streaming",
+  "smoke_test": {
+    "profile": "streaming",
+    "passed": true,
+    "fixtures": {
+      "events_path": "/tmp/mf_phase3_suite_davlgeje/factory-streaming/fixtures/events.jsonl",
+      "total_events": 10
+    },
+    "run_info": {
+      "total_events": 10,
+      "accepted_count": 6,
+      "additive_v2_count": 3,
+      "dlq_count": 4,
+      "dlq_schema_count": 2,
+      "dlq_late_count": 2,
+      "p95_latency_ms": 0.009,
+      "watermark_iso": "2027-01-12T10:05:00Z",
+      "allowed_lateness_sec": 300,
+      "db_path": "/tmp/mf_p3_streaming_huct7plo/stream.duckdb",
+      "dlq_path": "/tmp/mf_p3_streaming_huct7plo/dlq_events.jsonl"
+    },
+    "eval_scores": {
+      "stream-schema-evolution": {
+        "id": "stream-schema-evolution",
+        "passed": true,
+        "v2_accepted": 3,
+        "breaking_in_output": []
+      },
+      "stream-dlq-routing": {
+        "id": "stream-dlq-routing",
+        "passed": true,
+        "missing_from_dlq": [],
+        "dlq_count": 4
+      },
+      "stream-late-events": {
+        "id": "stream-late-events",
+        "passed": true,
+        "late_leaks": []
+      },
+      "stream-latency-slo": {
+        "id": "stream-latency-slo",
+        "passed": true,
+        "p95_latency_ms": 0.009,
+        "slo_ms": 50.0
+      },
+      "pii-negative": {
+        "id": "pii-negative",
+        "passed": true,
+        "leaks": []
+      }
+    }
+  },
+  "policy_report": {
+    "passed": true,
+    "supplychain_denies": [],
+    "network_denies": [],
+    "gateway_denies": [],
+    "violations": []
+  },
+  "backstage_report": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-events"
+  },
+  "sbom_path": "/tmp/mf_phase3_suite_davlgeje/factory-streaming-provisioning/sbom.cdx.json",
+  "provenance_path": "/tmp/mf_phase3_suite_davlgeje/factory-streaming-provisioning/slsa-provenance.json",
+  "tree_sha256": "821d7e81891c8f88495b688fc547c8158d6345a43e8f53d96935a751a610ce43",
+  "passed": true
+}

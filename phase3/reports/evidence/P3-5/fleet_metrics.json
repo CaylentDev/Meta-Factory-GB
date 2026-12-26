@@ -1,0 +1,44 @@
+{
+  "sample": {
+    "schema": "metafactory/fleet-metrics/v1",
+    "period": "2027-W03",
+    "factories_observed": 5,
+    "measures": {
+      "spec_to_staging_lead_time_hours": 3.0,
+      "autonomous_staging_pass_rate": 0.8,
+      "human_gate_no_rework_approval_rate": 0.8,
+      "gate_escape_rate": 0.2,
+      "l2_upgrade_lead_time_hours": 18.0,
+      "rollback_success_rate": 0.75,
+      "cost_per_change_usd": 19.0
+    },
+    "counts": {
+      "changes": 5,
+      "prod_deployments": 5,
+      "l2_upgrades": 2,
+      "rollbacks": 4,
+      "cost_records": 5
+    }
+  },
+  "empty": {
+    "schema": "metafactory/fleet-metrics/v1",
+    "period": "empty",
+    "factories_observed": 0,
+    "measures": {
+      "spec_to_staging_lead_time_hours": "insufficient_data",
+      "autonomous_staging_pass_rate": "insufficient_data",
+      "human_gate_no_rework_approval_rate": "insufficient_data",
+      "gate_escape_rate": "insufficient_data",
+      "l2_upgrade_lead_time_hours": "insufficient_data",
+      "rollback_success_rate": "insufficient_data",
+      "cost_per_change_usd": "insufficient_data"
+    },
+    "counts": {
+      "changes": 0,
+      "prod_deployments": 0,
+      "l2_upgrades": 0,
+      "rollbacks": 0,
+      "cost_records": 0
+    }
+  }
+}

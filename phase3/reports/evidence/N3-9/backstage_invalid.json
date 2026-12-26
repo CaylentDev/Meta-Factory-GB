@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "violations": [
+    "BACKSTAGE-SCHEMA: 'lifecycle' is a required property"
+  ]
+}

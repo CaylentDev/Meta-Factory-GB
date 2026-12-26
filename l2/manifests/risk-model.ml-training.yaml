@@ -1,0 +1,41 @@
+apiVersion: metafactory/v1
+kind: FactoryManifest
+metadata:
+  name: risk-model
+  owner: applied-ml-team
+  cost_center: CC-3030
+spec:
+  blueprint:
+    name: data-ai-factory
+    version: "1.5.0"
+  domain_profile: ml-training
+  modules:
+    - dataset-splitter
+    - leakage-guard
+    - trainer-reproducible
+    - eval-model-metrics
+    - mlflow-lineage
+    - orchestrator-dagster
+  runtime:
+    containers: oci
+    orchestrator: dagster
+    table_format: iceberg
+    compute: kubernetes
+  targets:
+    environments: [staging, production]
+    staging_data: synthetic
+  governance:
+    data_classification: regulated
+    risk_tier: regulated
+    policies: [model-risk-management, leakage-prevention, separation-of-duties]
+    approvers:
+      spec_owner: risk-model-product-owner
+      policy_owners: [model-risk-officer, privacy-officer]
+      code_owners: risk-ml-engineers
+      release_manager: risk-release-manager
+  agents:
+    model_provider: anthropic
+    budget_usd_per_change: 30
+    max_autonomous_iterations: 6
+  evals:
+    required: [ml-leakage-guard, ml-metric-threshold, ml-regression-guard, ml-lineage-metadata]

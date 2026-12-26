@@ -1,0 +1,8 @@
+schema: metafactory/orchestration-assets/v1
+profile: streaming
+assets:
+  - name: stream_events_out
+    type: stream_table
+    contract: contracts/stream_events.contract.yaml
+  - name: dlq_events
+    type: dead_letter_queue

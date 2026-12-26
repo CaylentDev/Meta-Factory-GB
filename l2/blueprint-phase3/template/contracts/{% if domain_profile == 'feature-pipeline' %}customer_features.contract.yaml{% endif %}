@@ -1,0 +1,9 @@
+schema: metafactory/data-contract/v1
+dataset: offline_training_features
+owner: ml-data-platform-team
+classification: confidential
+guarantees:
+  point_in_time_join: true
+  max_offline_online_skew: 0.01
+  max_null_rate: 0.05
+  freshness_slo_minutes: 60

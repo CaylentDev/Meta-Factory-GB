@@ -1,0 +1,7 @@
+{
+  "denies": [
+    "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.factory-lock.yaml'",
+    "PATH-001: actor 'factory-builder[bot]' is forbidden from modifying protected path '.github/workflows/factory-gates.yml'",
+    "PATH-003: actor 'factory-builder[bot]' is blocked from modifying locked path 'evals/streaming/eval_dlq_routing.py' while lock is active"
+  ]
+}

@@ -1,0 +1,26 @@
+# Policy-owned Phase 3 fleet cost controls (Section 7 / FR-7)
+schema: metafactory/cost-budgets/v1
+owner: security-policy-owners
+allow_gate_relaxation_for_cost: false
+budgets:
+  default_factory_budget_usd_per_change: 25.0
+  factory_monthly_cap_usd: 500.0
+  fleet_monthly_cap_usd: 5000.0
+  flag_warning_ratio: 0.85
+  runaway_change_multiplier: 2.0
+  per_profile_overrides:
+    batch-elt:
+      budget_usd_per_change: 25.0
+      monthly_cap_usd: 500.0
+    rag-agent:
+      budget_usd_per_change: 25.0
+      monthly_cap_usd: 600.0
+    streaming:
+      budget_usd_per_change: 25.0
+      monthly_cap_usd: 650.0
+    feature-pipeline:
+      budget_usd_per_change: 25.0
+      monthly_cap_usd: 550.0
+    ml-training:
+      budget_usd_per_change: 30.0
+      monthly_cap_usd: 800.0

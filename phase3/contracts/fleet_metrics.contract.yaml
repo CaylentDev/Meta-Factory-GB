@@ -1,0 +1,13 @@
+schema: metafactory/data-contract/v1
+dataset: fleet_metrics_report
+owner: l2-platform-team
+classification: internal
+missing_value_policy: insufficient_data
+measures:
+  - spec_to_staging_lead_time_hours
+  - autonomous_staging_pass_rate
+  - human_gate_no_rework_approval_rate
+  - gate_escape_rate
+  - l2_upgrade_lead_time_hours
+  - rollback_success_rate
+  - cost_per_change_usd

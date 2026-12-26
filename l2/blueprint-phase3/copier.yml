@@ -1,0 +1,62 @@
+_subdirectory: template
+_answers_file: .copier-answers.yml
+
+factory_name:
+  type: str
+  default: claims-analytics
+
+owner:
+  type: str
+  default: data-platform-team
+
+cost_center:
+  type: str
+  default: CC-1042
+
+domain_profile:
+  type: str
+  choices: [batch-elt, rag-agent, streaming, feature-pipeline, ml-training]
+  default: batch-elt
+
+data_classification:
+  type: str
+  choices: [public, internal, confidential, regulated]
+  default: confidential
+
+risk_tier:
+  type: str
+  choices: [standard, elevated, regulated]
+  default: standard
+
+staging_data:
+  type: str
+  choices: [synthetic, masked]
+  default: synthetic
+
+blueprint_name:
+  type: str
+  default: data-ai-factory
+
+blueprint_version:
+  type: str
+  default: "1.5.0"
+
+blueprint_digest:
+  type: str
+  default: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+spec_owner:
+  type: str
+  default: claims-product-owner
+
+policy_owner:
+  type: str
+  default: privacy-officer
+
+code_owners:
+  type: str
+  default: claims-analytics-engineers
+
+release_manager:
+  type: str
+  default: claims-release-manager

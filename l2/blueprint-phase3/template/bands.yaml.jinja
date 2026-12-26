@@ -1,0 +1,38 @@
+# PROTECTED: Maintain-loop metrics, tiers, and seasonality/business-day rules
+factory:
+  name: {{ factory_name }}
+  blueprint_version: "{{ blueprint_version }}"
+  profile: {{ domain_profile }}
+holidays:
+  - "2027-01-01"
+  - "2027-01-18"
+metrics:
+{%- if domain_profile == 'batch-elt' %}
+  claims_enriched_row_count:
+    tolerance_pct: 20
+    day_of_week_baselines:
+      mon: 100
+      tue: 100
+      wed: 100
+      thu: 100
+      fri: 100
+      sat: 25
+      sun: 20
+      holiday: 15
+    diagnosis_tier:
+      consecutive_business_days: 2
+{%- else %}
+  rag_faithfulness_score:
+    tolerance_pct: 10
+    day_of_week_baselines:
+      mon: 0.90
+      tue: 0.90
+      wed: 0.90
+      thu: 0.90
+      fri: 0.90
+      sat: 0.85
+      sun: 0.85
+      holiday: 0.85
+    diagnosis_tier:
+      consecutive_business_days: 2
+{%- endif %}

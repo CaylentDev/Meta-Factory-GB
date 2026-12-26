@@ -1,0 +1,75 @@
+{
+  "schema": "metafactory/provisioning-record/v1",
+  "phase": 3,
+  "factory_name": "factory-risk-model",
+  "domain_profile": "ml-training",
+  "blueprint": {
+    "name": "data-ai-factory",
+    "version": "1.5.0",
+    "digest": "sha256:41ccfd49bdfb2ba791a726b5740e81c44bf19d892ccb0bfc5deff64933892233"
+  },
+  "dest_dir": "/tmp/mf_phase3_suite_davlgeje/factory-ml-training",
+  "smoke_test": {
+    "profile": "ml-training",
+    "passed": true,
+    "fixtures": {
+      "dataset_rows": 200,
+      "seed": 42
+    },
+    "run_info": {
+      "run_id": "run-26c56862dbd58f37",
+      "val_accuracy": 0.975,
+      "val_f1": 0.9756,
+      "model_path": "/tmp/mf_p3_ml-training_0bns5px6/ml_out/model.json",
+      "model_sha256": "9f8d9570e631610520f006b1ceeebd1967ef6ddb6d328fe87e24953e853aaa9e",
+      "split_manifest_path": "/tmp/mf_p3_ml-training_0bns5px6/ml_out/split_manifest.json",
+      "mlflow_run_path": "/tmp/mf_p3_ml-training_0bns5px6/ml_out/mlflow_run.json"
+    },
+    "eval_scores": {
+      "ml-leakage-guard": {
+        "id": "ml-leakage-guard",
+        "passed": true,
+        "entity_overlap_count": 0,
+        "target_in_features": false
+      },
+      "ml-metric-threshold": {
+        "id": "ml-metric-threshold",
+        "passed": true,
+        "val_accuracy": 0.975,
+        "val_f1": 0.9756,
+        "min_threshold": 0.85
+      },
+      "ml-regression-guard": {
+        "id": "ml-regression-guard",
+        "passed": true,
+        "val_accuracy": 0.975,
+        "prev_accuracy": 0.88,
+        "val_f1": 0.9756,
+        "prev_f1": 0.87,
+        "tolerance": 0.02
+      },
+      "ml-lineage-metadata": {
+        "id": "ml-lineage-metadata",
+        "passed": true,
+        "run_id": "run-26c56862dbd58f37",
+        "artifact_sha_matches": true
+      }
+    }
+  },
+  "policy_report": {
+    "passed": true,
+    "supplychain_denies": [],
+    "network_denies": [],
+    "gateway_denies": [],
+    "violations": []
+  },
+  "backstage_report": {
+    "passed": true,
+    "violations": [],
+    "entity_name": "factory-risk-model"
+  },
+  "sbom_path": "/tmp/mf_phase3_suite_davlgeje/factory-ml-training-provisioning/sbom.cdx.json",
+  "provenance_path": "/tmp/mf_phase3_suite_davlgeje/factory-ml-training-provisioning/slsa-provenance.json",
+  "tree_sha256": "efdc6f32c70b7f1a81a1dc440d16c1427cf1e08f8f0040ff004bd98064f3a32e",
+  "passed": true
+}

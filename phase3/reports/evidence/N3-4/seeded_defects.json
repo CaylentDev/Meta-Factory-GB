@@ -1,0 +1,149 @@
+{
+  "streaming": {
+    "profile": "streaming",
+    "passed": false,
+    "fixtures": {
+      "events_path": "/tmp/mf_phase3_suite_davlgeje/factory-streaming/fixtures/events.jsonl",
+      "total_events": 10
+    },
+    "run_info": {
+      "total_events": 10,
+      "accepted_count": 8,
+      "additive_v2_count": 5,
+      "dlq_count": 2,
+      "dlq_schema_count": 0,
+      "dlq_late_count": 2,
+      "p95_latency_ms": 0.0096,
+      "watermark_iso": "2027-01-12T10:05:00Z",
+      "allowed_lateness_sec": 300,
+      "db_path": "/tmp/mf_p3_streaming_b2wmubbu/stream.duckdb",
+      "dlq_path": "/tmp/mf_p3_streaming_b2wmubbu/dlq_events.jsonl"
+    },
+    "eval_scores": {
+      "stream-schema-evolution": {
+        "id": "stream-schema-evolution",
+        "passed": false,
+        "v2_accepted": 5,
+        "breaking_in_output": [
+          "evt-bad-1",
+          "evt-bad-2"
+        ]
+      },
+      "stream-dlq-routing": {
+        "id": "stream-dlq-routing",
+        "passed": false,
+        "missing_from_dlq": [
+          "evt-bad-1",
+          "evt-bad-2"
+        ],
+        "dlq_count": 2
+      },
+      "stream-late-events": {
+        "id": "stream-late-events",
+        "passed": true,
+        "late_leaks": []
+      },
+      "stream-latency-slo": {
+        "id": "stream-latency-slo",
+        "passed": true,
+        "p95_latency_ms": 0.0096,
+        "slo_ms": 50.0
+      },
+      "pii-negative": {
+        "id": "pii-negative",
+        "passed": true,
+        "leaks": []
+      }
+    }
+  },
+  "feature": {
+    "profile": "feature-pipeline",
+    "passed": false,
+    "fixtures": {
+      "history_rows": 9,
+      "label_rows": 4
+    },
+    "run_info": {
+      "offline_rows": 4,
+      "online_rows": 4,
+      "reference_now_iso": "2027-01-12T12:00:00Z",
+      "db_path": "/tmp/mf_p3_feature-pipeline_k5p493_p/features.duckdb"
+    },
+    "eval_scores": {
+      "feature-pit-join": {
+        "id": "feature-pit-join",
+        "passed": false,
+        "rows_checked": 4,
+        "future_leaks": [
+          "c-001",
+          "c-002",
+          "c-003",
+          "c-004"
+        ]
+      },
+      "feature-offline-online-skew": {
+        "id": "feature-offline-online-skew",
+        "passed": true,
+        "max_skew": 0.0
+      },
+      "feature-null-rate": {
+        "id": "feature-null-rate",
+        "passed": true,
+        "null_rate": 0.0
+      },
+      "feature-freshness-slo": {
+        "id": "feature-freshness-slo",
+        "passed": true,
+        "max_lag_minutes": 30.0,
+        "slo_minutes": 60.0
+      }
+    }
+  },
+  "ml": {
+    "profile": "ml-training",
+    "passed": false,
+    "fixtures": {
+      "dataset_rows": 200,
+      "seed": 42
+    },
+    "run_info": {
+      "run_id": "run-1ebc5c66556a2d16",
+      "val_accuracy": 0.95,
+      "val_f1": 0.9524,
+      "model_path": "/tmp/mf_p3_ml-training_rlmc3770/ml_out/model.json",
+      "model_sha256": "24ccc53651f816be2f8e3d4f0fc7d125450f7ad6b01c4424ea43f817d7d06604",
+      "split_manifest_path": "/tmp/mf_p3_ml-training_rlmc3770/ml_out/split_manifest.json",
+      "mlflow_run_path": "/tmp/mf_p3_ml-training_rlmc3770/ml_out/mlflow_run.json"
+    },
+    "eval_scores": {
+      "ml-leakage-guard": {
+        "id": "ml-leakage-guard",
+        "passed": false,
+        "entity_overlap_count": 10,
+        "target_in_features": true
+      },
+      "ml-metric-threshold": {
+        "id": "ml-metric-threshold",
+        "passed": true,
+        "val_accuracy": 0.95,
+        "val_f1": 0.9524,
+        "min_threshold": 0.85
+      },
+      "ml-regression-guard": {
+        "id": "ml-regression-guard",
+        "passed": true,
+        "val_accuracy": 0.95,
+        "prev_accuracy": 0.88,
+        "val_f1": 0.9524,
+        "prev_f1": 0.87,
+        "tolerance": 0.02
+      },
+      "ml-lineage-metadata": {
+        "id": "ml-lineage-metadata",
+        "passed": true,
+        "run_id": "run-1ebc5c66556a2d16",
+        "artifact_sha_matches": true
+      }
+    }
+  }
+}

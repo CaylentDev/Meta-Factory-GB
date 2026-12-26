@@ -1,0 +1,5 @@
+# factory-{{ factory_name }} Conventions
+- Profile: {{ domain_profile }} | Data classification ceiling: {{ data_classification }} | Staging data: {{ staging_data }} only.
+- Build agent may only edit spec.yaml allowed_paths (pipelines/, orchestration/) and its own plan.md.
+- Never edit contracts/, evals/, or any protected path.
+- Never log raw row payloads, member IDs, or unredacted free-text PII.

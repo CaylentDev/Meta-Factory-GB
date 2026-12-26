@@ -1,0 +1,32 @@
+{
+  "batch-elt": {
+    "passed": true,
+    "violations": [],
+    "artifact_count": 8,
+    "unlisted_files": []
+  },
+  "rag-agent": {
+    "passed": true,
+    "violations": [],
+    "artifact_count": 8,
+    "unlisted_files": []
+  },
+  "streaming": {
+    "passed": true,
+    "violations": [],
+    "artifact_count": 8,
+    "unlisted_files": []
+  },
+  "feature-pipeline": {
+    "passed": true,
+    "violations": [],
+    "artifact_count": 8,
+    "unlisted_files": []
+  },
+  "ml-training": {
+    "passed": true,
+    "violations": [],
+    "artifact_count": 8,
+    "unlisted_files": []
+  }
+}

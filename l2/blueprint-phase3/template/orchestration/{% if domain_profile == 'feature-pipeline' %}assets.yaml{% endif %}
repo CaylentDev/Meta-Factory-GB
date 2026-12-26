@@ -1,0 +1,8 @@
+schema: metafactory/orchestration-assets/v1
+profile: feature-pipeline
+assets:
+  - name: offline_training_features
+    type: feature_table
+    contract: contracts/customer_features.contract.yaml
+  - name: online_feature_snapshot
+    type: online_store_snapshot
