@@ -1,0 +1,58 @@
+{
+  "r0": {
+    "ring": "ring-0",
+    "target_ref": "v1.4.0",
+    "passed": true,
+    "violations": [],
+    "factories": [
+      {
+        "factory_id": "ref-batch-elt",
+        "upgrade_passed": true,
+        "smoke_passed": true,
+        "passed": true
+      }
+    ]
+  },
+  "r1": {
+    "ring": "ring-1",
+    "target_ref": "v1.4.0",
+    "passed": true,
+    "violations": [],
+    "factories": [
+      {
+        "factory_id": "canary-rag",
+        "upgrade_passed": true,
+        "smoke_passed": true,
+        "passed": true
+      }
+    ]
+  },
+  "r2": {
+    "ring": "ring-2",
+    "target_ref": "v1.4.0",
+    "passed": true,
+    "violations": [],
+    "factories": [
+      {
+        "factory_id": "std-claims",
+        "upgrade_passed": true,
+        "smoke_passed": true,
+        "passed": true
+      }
+    ]
+  },
+  "r3": {
+    "ring": "ring-3",
+    "target_ref": "v1.4.0",
+    "passed": true,
+    "violations": [],
+    "factories": [
+      {
+        "factory_id": "reg-policy",
+        "upgrade_passed": true,
+        "smoke_passed": true,
+        "passed": true
+      }
+    ]
+  }
+}

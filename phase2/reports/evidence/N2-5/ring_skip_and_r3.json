@@ -1,0 +1,18 @@
+{
+  "skip": {
+    "ring": "ring-2",
+    "passed": false,
+    "violations": [
+      "ROLL-003: cannot promote to 'ring-2' before 'ring-1' is upgraded (no skipping rings)"
+    ],
+    "factories": []
+  },
+  "r3_no_signoff": {
+    "ring": "ring-3",
+    "passed": false,
+    "violations": [
+      "ROLL-006: Ring 3 (elevated/regulated) promotion requires human policy-owner sign-off"
+    ],
+    "factories": []
+  }
+}

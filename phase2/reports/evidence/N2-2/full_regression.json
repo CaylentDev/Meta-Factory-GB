@@ -1,0 +1,42 @@
+{
+  "tier": "full",
+  "status": "failed",
+  "passed": false,
+  "candidate_ref": "v1.4.0",
+  "candidate_digest": "sha256:3d3a50bb61ea34c7e1796981b063deee7b6f12a5be205a91c05325e4557e1091",
+  "profiles_skipped": 0,
+  "projected_model_spend_usd": 12.0,
+  "projected_ci_minutes": 28.0,
+  "budget_cap": {
+    "max_model_spend_usd": 50.0,
+    "max_ci_minutes": 90.0
+  },
+  "policy_owner_budget_override": false,
+  "violations": [
+    "FULL-PASS3-REGRESSION[rag-agent]: candidate pass@3=2/3 < previous=3/3"
+  ],
+  "profile_scores": {
+    "batch-elt": {
+      "deterministic_passed": true,
+      "runs": [
+        true,
+        true,
+        true
+      ],
+      "pass_at_3": 3,
+      "previous_pass_at_3": 3,
+      "regressed": false
+    },
+    "rag-agent": {
+      "deterministic_passed": true,
+      "runs": [
+        true,
+        false,
+        true
+      ],
+      "pass_at_3": 2,
+      "previous_pass_at_3": 3,
+      "regressed": true
+    }
+  }
+}

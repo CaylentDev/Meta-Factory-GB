@@ -1,0 +1,14 @@
+{
+  "factory_id": "std-claims-tamper",
+  "pinned_version": "1.4.0",
+  "expected_version": "1.4.0",
+  "drifted": true,
+  "release_blocked": true,
+  "findings": [
+    {
+      "code": "unauthorized_drift",
+      "path": "REVIEW.md",
+      "detail": "protected path 'REVIEW.md' hash differs from pinned blueprint v1.4.0"
+    }
+  ]
+}

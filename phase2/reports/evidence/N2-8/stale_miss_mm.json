@@ -1,0 +1,43 @@
+{
+  "stale": {
+    "factory_id": "std-claims-stale",
+    "pinned_version": "1.4.0",
+    "expected_version": "1.5.0",
+    "drifted": true,
+    "release_blocked": true,
+    "findings": [
+      {
+        "code": "stale_pin",
+        "detail": "pinned version '1.4.0' != expected ring target '1.5.0'"
+      }
+    ]
+  },
+  "missing": {
+    "factory_id": "std-claims-miss",
+    "drifted": true,
+    "release_blocked": true,
+    "findings": [
+      {
+        "code": "missing_lock",
+        "detail": ".factory-lock.yaml is missing"
+      }
+    ]
+  },
+  "mismatch": {
+    "factory_id": "std-claims-mm",
+    "pinned_version": "1.3.0",
+    "expected_version": "1.4.0",
+    "drifted": true,
+    "release_blocked": true,
+    "findings": [
+      {
+        "code": "lock_mismatch",
+        "detail": ".factory-lock.yaml version '1.3.0' != .copier-answers.yml _commit 'v1.4.0'"
+      },
+      {
+        "code": "stale_pin",
+        "detail": "pinned version '1.3.0' != expected ring target '1.4.0'"
+      }
+    ]
+  }
+}

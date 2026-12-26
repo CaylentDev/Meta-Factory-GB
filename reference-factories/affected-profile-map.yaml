@@ -1,0 +1,36 @@
+schema: metafactory/affected-profile-map/v1
+# Explicit rules addressing Section 8.2 #3:
+# - Model, prompts, agent defs, or core harness changes -> ALL enabled profiles, 3 runs each.
+# - Shared core blueprint paths -> ALL enabled profiles, 1 run each.
+# - Profile-specific overlay paths -> ONLY that profile, 1 run.
+# - Unmapped / unknown paths -> fail-safe to ALL enabled profiles, 1 run.
+three_run_triggers:
+  - ".claude/agents/"
+  - ".claude/skills/"
+  - "l2/gateway/"
+  - "l2/evals/"
+  - "prompts/"
+  - "model/"
+shared_core_prefixes:
+  - "l2/blueprint/copier.yml"
+  - "l2/blueprint/template/REVIEW.md"
+  - "l2/blueprint/template/bands.yaml.jinja"
+  - "l2/blueprint/template/CLAUDE.md.jinja"
+  - "l2/blueprint/template/.github/"
+  - "l2/blueprint/template/.claude/"
+  - "l2/blueprint/template/pipelines/redact.py"
+  - "l2/generator/"
+  - "policy-sim/"
+profile_specific_markers:
+  batch-elt:
+    - "domain_profile == 'batch-elt'"
+    - "claims_enriched"
+    - "stg_claims"
+    - "stg_providers"
+    - "batch-elt"
+  rag-agent:
+    - "domain_profile == 'rag-agent'"
+    - "policy_answers"
+    - "pipelines/rag"
+    - "evals/rag"
+    - "rag-agent"

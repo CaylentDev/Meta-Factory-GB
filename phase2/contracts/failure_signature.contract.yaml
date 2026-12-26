@@ -1,0 +1,21 @@
+schema: metafactory/failure-signature-contract/v1
+description: "Contract C deterministic L1->L2 upward failure signature (no raw agent prose)"
+required_fields:
+  - factory_id
+  - observed_at
+  - signature
+signature_tuple_fields:
+  - blueprint_version
+  - profile
+  - gate_id
+  - failing_check_id
+  - error_class
+  - component
+forbidden_fields:
+  - incident_prose
+  - raw_prose
+  - raw_text
+  - agent_summary
+  - free_text
+  - body
+  - message

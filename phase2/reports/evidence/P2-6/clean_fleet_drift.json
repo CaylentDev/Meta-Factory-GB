@@ -1,0 +1,34 @@
+[
+  {
+    "factory_id": "ref-batch-elt",
+    "pinned_version": "1.4.0",
+    "expected_version": "1.4.0",
+    "drifted": false,
+    "release_blocked": false,
+    "findings": []
+  },
+  {
+    "factory_id": "canary-rag",
+    "pinned_version": "1.4.0",
+    "expected_version": "1.4.0",
+    "drifted": false,
+    "release_blocked": false,
+    "findings": []
+  },
+  {
+    "factory_id": "std-claims",
+    "pinned_version": "1.4.0",
+    "expected_version": "1.4.0",
+    "drifted": false,
+    "release_blocked": false,
+    "findings": []
+  },
+  {
+    "factory_id": "reg-policy",
+    "pinned_version": "1.4.0",
+    "expected_version": "1.4.0",
+    "drifted": false,
+    "release_blocked": false,
+    "findings": []
+  }
+]

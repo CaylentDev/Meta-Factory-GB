@@ -1,0 +1,6 @@
+# Policy-owned upward L1->L2 feedback limits (Section 2.3, Contract C)
+schema: metafactory/feedback-limits/v1
+owner: security-policy-owners
+distinct_factory_threshold: 2
+max_auto_intents_per_iso_week: 3
+mandatory_human_triage: true

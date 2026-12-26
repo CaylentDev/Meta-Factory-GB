@@ -1,0 +1,19 @@
+{
+  "no_full": {
+    "eligible": false,
+    "violations": [
+      "REL-003: Full-tier eval did not pass on release candidate"
+    ],
+    "candidate_digest": "sha256:3d3a50bb61ea34c7e1796981b063deee7b6f12a5be205a91c05325e4557e1091",
+    "signing": "unsigned-local"
+  },
+  "bad_digest": {
+    "eligible": false,
+    "violations": [
+      "REL-002: Fast-tier digest does not match release candidate digest",
+      "REL-004: Full-tier digest does not match release candidate digest"
+    ],
+    "candidate_digest": "sha256:different-digest",
+    "signing": "unsigned-local"
+  }
+}

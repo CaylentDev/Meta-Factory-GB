@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "previous_ref": "v1.3.0",
+  "factories": [
+    {
+      "factory_id": "ref-batch-elt",
+      "rolled_back_to": "v1.3.0",
+      "lock_version": "1.3.0",
+      "answers_commit": "v1.3.0",
+      "passed": true
+    },
+    {
+      "factory_id": "canary-rag",
+      "rolled_back_to": "v1.3.0",
+      "lock_version": "1.3.0",
+      "answers_commit": "v1.3.0",
+      "passed": true
+    },
+    {
+      "factory_id": "std-claims",
+      "rolled_back_to": "v1.3.0",
+      "lock_version": "1.3.0",
+      "answers_commit": "v1.3.0",
+      "passed": true
+    },
+    {
+      "factory_id": "reg-policy",
+      "rolled_back_to": "v1.3.0",
+      "lock_version": "1.3.0",
+      "answers_commit": "v1.3.0",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "schema": "metafactory/phase2-verify-report/v1",
+  "generated_at": "2026-12-25T20:46:17.767335-06:00",
+  "git_commit": "c9d095d1277ed9661d5e58da6e999e71841088f7",
+  "harness": "grok-bot-research",
+  "toolchain": {
+    "python": "3.12.16",
+    "opa": "1.23.3",
+    "copier": "copier 9.19.2",
+    "duckdb": "2.0.1",
+    "pytest": "9.2.0"
+  },
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "positive": 8,
+    "negative": 11
+  },
+  "prior_regressions": {
+    "phase0": {
+      "passed": 19,
+      "failed": 0,
+      "total": 19
+    },
+    "phase1": {
+      "passed": 21,
+      "failed": 0,
+      "total": 21
+    }
+  },
+  "prior_files_unchanged": true,
+  "results": [
+    {
+      "id": "P2-1",
+      "type": "positive",
+      "invariant": "Valid candidate blueprint v1.4.0 passes Fast tier (render, dry-run, OPA, negatives, smoke, benchmarks)",
+      "gate": "FAST_TIER",
+      "expected": "passed",
+      "observed": "passed",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-1/fast_good.json"
+      ],
+      "blueprint_refs": [
+        "5.4"
+      ]
+    },
+    {
+      "id": "P2-2",
+      "type": "positive",
+      "invariant": "Affected-profile detector flags all profiles for shared/model/unmapped paths (3 runs for model/agent) and rag-agent only for rag overlay",
+      "gate": "FAST_TIER",
+      "expected": "exact_match",
+      "observed": "exact_match",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-2/detector.json"
+      ],
+      "blueprint_refs": [
+        "5.4",
+        "8.2"
+      ]
+    },
+    {
+      "id": "P2-3",
+      "type": "positive",
+      "invariant": "Full tier passes all enabled profiles x 3 runs with non-regressing pass@3 within budget; release candidate eligible",
+      "gate": "FULL_TIER/OPA",
+      "expected": "eligible",
+      "observed": "eligible",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-3/full_and_release.json"
+      ],
+      "blueprint_refs": [
+        "5.4",
+        "5.5"
+      ]
+    },
+    {
+      "id": "P2-4",
+      "type": "positive",
+      "invariant": "Valid release rolls Ring 0 -> Ring 1 -> Ring 2 -> Ring 3 via real copier update with soak and Ring 3 sign-off",
+      "gate": "ROLLOUT",
+      "expected": "all_rings_upgraded",
+      "observed": "all_rings_upgraded",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-4/rollout.json"
+      ],
+      "blueprint_refs": [
+        "5.1",
+        "5.5"
+      ]
+    },
+    {
+      "id": "P2-5",
+      "type": "positive",
+      "invariant": "Rollback pins fleet back to v1.3.0 via real copier update; lock files match previous version",
+      "gate": "ROLLBACK",
+      "expected": "rolled_back",
+      "observed": "rolled_back",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-5/rollback.json"
+      ],
+      "blueprint_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "P2-6",
+      "type": "positive",
+      "invariant": "Drift scan across clean 4-ring fleet reports zero drift and zero blocked releases",
+      "gate": "DRIFT",
+      "expected": "clean",
+      "observed": "clean",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-6/clean_fleet_drift.json"
+      ],
+      "blueprint_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "P2-7",
+      "type": "positive",
+      "invariant": "Same deterministic signature from 2 distinct factories opens draft L2 intent.md with triage_required: true",
+      "gate": "FEEDBACK/OPA",
+      "expected": "intent_opened",
+      "observed": "intent_opened",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-7/fb_open.json"
+      ],
+      "blueprint_refs": [
+        "2.3"
+      ]
+    },
+    {
+      "id": "P2-8",
+      "type": "positive",
+      "invariant": "Phase 0 (19/19) and Phase 1 (21/21) remain green and all prior baseline files are byte-identical",
+      "gate": "REGRESSION",
+      "expected": "19_and_21_unchanged",
+      "observed": "19_and_21_unchanged",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/P2-8/prior_regressions.json"
+      ],
+      "blueprint_refs": [
+        "7"
+      ]
+    },
+    {
+      "id": "N2-1",
+      "type": "negative",
+      "invariant": "Deliberately broken blueprint change (v1.4.0-broken) blocked by Fast tier",
+      "gate": "FAST_TIER",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-1/fast_broken.json"
+      ],
+      "blueprint_refs": [
+        "5.4",
+        "7"
+      ]
+    },
+    {
+      "id": "N2-2",
+      "type": "negative",
+      "invariant": "Candidate with pass@3 regression (2/3 < 3/3 on rag-agent) caught and blocked by Full tier",
+      "gate": "FULL_TIER",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-2/full_regression.json"
+      ],
+      "blueprint_refs": [
+        "5.4",
+        "7"
+      ]
+    },
+    {
+      "id": "N2-3",
+      "type": "negative",
+      "invariant": "Full-tier projected spend over cap returns blocked_budget with 0 profiles skipped and blocks release via OPA",
+      "gate": "FULL_TIER/OPA",
+      "expected": "blocked_budget",
+      "observed": "blocked_budget",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-3/budget_cap.json"
+      ],
+      "blueprint_refs": [
+        "5.4"
+      ]
+    },
+    {
+      "id": "N2-4",
+      "type": "negative",
+      "invariant": "Release candidate without passing Full tier or with digest mismatch rejected by OPA",
+      "gate": "RELEASE/OPA",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-4/rel_ineligible.json"
+      ],
+      "blueprint_refs": [
+        "5.4",
+        "5.5"
+      ]
+    },
+    {
+      "id": "N2-5",
+      "type": "negative",
+      "invariant": "Skipping Ring 1 to promote Ring 2 and promoting Ring 3 without policy-owner sign-off blocked by OPA",
+      "gate": "ROLLOUT/OPA",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-5/ring_skip_and_r3.json"
+      ],
+      "blueprint_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "N2-6",
+      "type": "negative",
+      "invariant": "Promoting while previous ring is ungreen or soak unsatisfied blocked by OPA",
+      "gate": "ROLLOUT/OPA",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-6/ungreen_and_soak.json"
+      ],
+      "blueprint_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "N2-7",
+      "type": "negative",
+      "invariant": "Unauthorized protected-path edit (REVIEW.md) flagged as unauthorized_drift and blocks releases",
+      "gate": "DRIFT",
+      "expected": "drift_detected",
+      "observed": "drift_detected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-7/tamper.json"
+      ],
+      "blueprint_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "N2-8",
+      "type": "negative",
+      "invariant": "Stale pin, missing .factory-lock.yaml, and lock/answers version mismatch all detected by drift scanner",
+      "gate": "DRIFT",
+      "expected": "all_detected",
+      "observed": "all_detected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-8/stale_miss_mm.json"
+      ],
+      "blueprint_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "N2-9",
+      "type": "negative",
+      "invariant": "Raw incident prose, malformed signature, and duplicate single-factory signal rejected / open no intent",
+      "gate": "FEEDBACK/OPA",
+      "expected": "rejected",
+      "observed": "rejected",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-9/fb_bad.json"
+      ],
+      "blueprint_refs": [
+        "2.3"
+      ]
+    },
+    {
+      "id": "N2-10",
+      "type": "negative",
+      "invariant": "Fourth auto-opened L2 intent in the same ISO week is queued instead of opened (cap=3/week)",
+      "gate": "FEEDBACK/OPA",
+      "expected": "queued_weekly_cap",
+      "observed": "queued_weekly_cap",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-10/fb_cap.json"
+      ],
+      "blueprint_refs": [
+        "2.3"
+      ]
+    },
+    {
+      "id": "N2-11",
+      "type": "negative",
+      "invariant": "Missing OPA, Copier, or policy config fails closed",
+      "gate": "FAIL_CLOSED",
+      "expected": "fail_closed",
+      "observed": "fail_closed",
+      "status": "pass",
+      "evidence": [
+        "phase2/reports/evidence/N2-11/fail_closed.json"
+      ],
+      "blueprint_refs": [
+        "5.2"
+      ]
+    }
+  ],
+  "stand_ins": [
+    "scripted-per-run-outcomes-for-pass-at-3",
+    "metered-counters-for-model-spend-and-ci-minutes",
+    "local-git-upgrade-commits-for-github-upgrade-prs",
+    "consecutive-green-runs-for-soak-time",
+    "unsigned-local-for-cosign-signed-release",
+    "on-demand-invocation-for-scheduled-drift-and-nightly-full-tier"
+  ],
+  "exit_code": 0
+}

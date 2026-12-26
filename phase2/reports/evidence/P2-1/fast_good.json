@@ -1,0 +1,31 @@
+{
+  "tier": "fast",
+  "candidate_ref": "v1.4.0",
+  "candidate_digest": "sha256:3d3a50bb61ea34c7e1796981b063deee7b6f12a5be205a91c05325e4557e1091",
+  "affected_detection": {
+    "profiles": [
+      "batch-elt",
+      "rag-agent"
+    ],
+    "runs_per_profile": 1,
+    "reasons": [
+      "l2/blueprint/template/REVIEW.md -> shared core (all enabled profiles)"
+    ]
+  },
+  "profile_results": {
+    "batch-elt": {
+      "stamped_and_smoke_passed": true,
+      "dry_run_passed": true,
+      "affected": true,
+      "benchmark_runs_executed": 1
+    },
+    "rag-agent": {
+      "stamped_and_smoke_passed": true,
+      "dry_run_passed": true,
+      "affected": true,
+      "benchmark_runs_executed": 1
+    }
+  },
+  "violations": [],
+  "passed": true
+}

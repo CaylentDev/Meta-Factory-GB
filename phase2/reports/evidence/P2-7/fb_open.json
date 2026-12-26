@@ -1,0 +1,8 @@
+{
+  "accepted": true,
+  "action": "intent_opened",
+  "signature_key": "63232e2cf4a33a2b",
+  "distinct_factories": 2,
+  "triage_required": true,
+  "intent_path": "/tmp/mf_phase2_g8ukxue9/l2-intents/l2-intent-2026-W52-63232e2cf4a33a2b.md"
+}

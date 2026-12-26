@@ -1,0 +1,18 @@
+apiVersion: metafactory-policy/v1
+kind: PolicyBundle
+metadata:
+  name: meta-factory-policy-phase2
+  version: "1.2.0"
+  owner: security-policy-owners
+packages:
+  - metafactory.manifest
+  - metafactory.manifest_phase1
+  - metafactory.spec
+  - metafactory.paths
+  - metafactory.approvals
+  - metafactory.network
+  - metafactory.gateway
+  - metafactory.supplychain
+  - metafactory.release
+  - metafactory.rollout
+  - metafactory.feedback

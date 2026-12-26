@@ -1,0 +1,29 @@
+{
+  "prose": {
+    "accepted": false,
+    "action": "rejected",
+    "violations": [
+      "FB-001: forbidden free-text/prose field 'incident_prose' rejected (deterministic signatures only)"
+    ]
+  },
+  "incomplete": {
+    "accepted": false,
+    "action": "rejected",
+    "violations": [
+      "FB-004: signature missing or empty required field 'component'",
+      "FB-004: signature missing or empty required field 'error_class'",
+      "FB-004: signature missing or empty required field 'failing_check_id'",
+      "FB-004: signature missing or empty required field 'gate_id'",
+      "FB-004: signature missing or empty required field 'profile'"
+    ]
+  },
+  "dup_one": {
+    "accepted": true,
+    "action": "below_threshold",
+    "signature_key": "63232e2cf4a33a2b",
+    "distinct_factories": 1,
+    "violations": [
+      "FB-OPEN-001: distinct factories 1 below threshold 2"
+    ]
+  }
+}

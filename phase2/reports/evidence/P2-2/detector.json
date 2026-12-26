@@ -1,0 +1,41 @@
+{
+  "shared": {
+    "profiles": [
+      "batch-elt",
+      "rag-agent"
+    ],
+    "runs_per_profile": 1,
+    "reasons": [
+      "l2/blueprint/template/REVIEW.md -> shared core (all enabled profiles)"
+    ]
+  },
+  "model": {
+    "profiles": [
+      "batch-elt",
+      "rag-agent"
+    ],
+    "runs_per_profile": 3,
+    "reasons": [
+      "l2/blueprint/template/.claude/agents/builder.md -> 3-run trigger (model/prompt/agent/harness)"
+    ]
+  },
+  "rag": {
+    "profiles": [
+      "rag-agent"
+    ],
+    "runs_per_profile": 1,
+    "reasons": [
+      "l2/blueprint/template/pipelines/rag/run.py -> profile-specific (rag-agent)"
+    ]
+  },
+  "unmapped": {
+    "profiles": [
+      "batch-elt",
+      "rag-agent"
+    ],
+    "runs_per_profile": 1,
+    "reasons": [
+      "some/new/unknown_file.txt -> unmapped path (fail-safe all enabled profiles)"
+    ]
+  }
+}

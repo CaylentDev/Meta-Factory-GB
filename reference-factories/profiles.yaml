@@ -1,0 +1,20 @@
+schema: metafactory/profile-registry/v1
+profiles:
+  batch-elt:
+    enabled: true
+    benchmark_manifest: l2/manifests/claims-analytics.batch-elt.yaml
+  rag-agent:
+    enabled: true
+    benchmark_manifest: l2/manifests/policy-assistant.rag-agent.yaml
+  streaming:
+    enabled: false
+    phase: 3
+    benchmark_manifest: null
+  feature-pipeline:
+    enabled: false
+    phase: 3
+    benchmark_manifest: null
+  ml-training:
+    enabled: false
+    phase: 3
+    benchmark_manifest: null

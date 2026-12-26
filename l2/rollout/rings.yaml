@@ -1,0 +1,18 @@
+schema: metafactory/rollout-rings/v1
+rings:
+  - id: ring-0
+    name: reference-factories
+    required_soak_runs: 1
+    policy_owner_signoff_required: false
+  - id: ring-1
+    name: canary
+    required_soak_runs: 1
+    policy_owner_signoff_required: false
+  - id: ring-2
+    name: standard
+    required_soak_runs: 1
+    policy_owner_signoff_required: false
+  - id: ring-3
+    name: regulated
+    required_soak_runs: 1
+    policy_owner_signoff_required: true

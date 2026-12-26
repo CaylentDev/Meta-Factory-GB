@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metafactory/phase2-verify-report/v1",
+  "title": "Phase 2 Verification Report v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "generated_at",
+    "git_commit",
+    "harness",
+    "toolchain",
+    "summary",
+    "prior_regressions",
+    "prior_files_unchanged",
+    "results",
+    "stand_ins",
+    "exit_code"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "metafactory/phase2-verify-report/v1"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "git_commit": {
+      "type": "string"
+    },
+    "harness": {
+      "type": "string"
+    },
+    "toolchain": {
+      "type": "object",
+      "required": [
+        "python",
+        "opa",
+        "copier",
+        "duckdb",
+        "pytest"
+      ],
+      "properties": {
+        "python": {
+          "type": "string"
+        },
+        "opa": {
+          "type": "string"
+        },
+        "copier": {
+          "type": "string"
+        },
+        "duckdb": {
+          "type": "string"
+        },
+        "pytest": {
+          "type": "string"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total",
+        "passed",
+        "failed",
+        "positive",
+        "negative"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "negative": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "prior_regressions": {
+      "type": "object",
+      "required": [
+        "phase0",
+        "phase1"
+      ],
+      "properties": {
+        "phase0": {
+          "type": "object",
+          "required": [
+            "passed",
+            "failed",
+            "total"
+          ],
+          "properties": {
+            "passed": {
+              "type": "integer"
+            },
+            "failed": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        },
+        "phase1": {
+          "type": "object",
+          "required": [
+            "passed",
+            "failed",
+            "total"
+          ],
+          "properties": {
+            "passed": {
+              "type": "integer"
+            },
+            "failed": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "prior_files_unchanged": {
+      "type": "boolean"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "invariant",
+          "gate",
+          "expected",
+          "observed",
+          "status",
+          "evidence",
+          "blueprint_refs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "positive",
+              "negative"
+            ]
+          },
+          "invariant": {
+            "type": "string"
+          },
+          "gate": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blueprint_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "stand_ins": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exit_code": {
+      "type": "integer"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "accepted": true,
+  "action": "queued_weekly_cap",
+  "signature_key": "beacf560d4acc33a",
+  "distinct_factories": 2,
+  "violations": [
+    "FB-OPEN-002: weekly auto-intent cap reached (3/3); queue for next ISO week"
+  ]
+}

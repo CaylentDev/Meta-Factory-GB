@@ -1,0 +1,18 @@
+{
+  "ungreen": {
+    "ring": "ring-1",
+    "passed": false,
+    "violations": [
+      "ROLL-004: cannot promote to 'ring-1' while 'ring-0' is not green"
+    ],
+    "factories": []
+  },
+  "soak": {
+    "ring": "ring-1",
+    "passed": false,
+    "violations": [
+      "ROLL-005: 'ring-0' soak unsatisfied (0/1 consecutive green runs)"
+    ],
+    "factories": []
+  }
+}

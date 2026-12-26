@@ -1,0 +1,17 @@
+{
+  "phase0": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "positive": 6,
+    "negative": 13
+  },
+  "phase1": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "positive": 7,
+    "negative": 14
+  },
+  "drifted": []
+}

@@ -1,0 +1,7 @@
+# Policy-owned Full-tier eval budget cap (Section 5.4)
+schema: metafactory/eval-budget/v1
+owner: security-policy-owners
+full_tier_budget:
+  max_model_spend_usd: 50.0
+  max_ci_minutes: 90
+  allow_profile_skipping: false

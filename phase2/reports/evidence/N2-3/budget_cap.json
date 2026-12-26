@@ -1,0 +1,31 @@
+{
+  "full": {
+    "tier": "full",
+    "status": "blocked_budget",
+    "passed": false,
+    "candidate_ref": "v1.4.0",
+    "candidate_digest": "sha256:3d3a50bb61ea34c7e1796981b063deee7b6f12a5be205a91c05325e4557e1091",
+    "profiles_skipped": 0,
+    "projected_model_spend_usd": 75.0,
+    "projected_ci_minutes": 120.0,
+    "budget_cap": {
+      "max_model_spend_usd": 50.0,
+      "max_ci_minutes": 90.0
+    },
+    "policy_owner_budget_override": false,
+    "violations": [
+      "FULL-BUDGET-001: projected spend (USD 75.00, 120.0m) exceeds policy cap (USD 50.00, 90.0m); awaiting policy-owner decision"
+    ],
+    "profile_scores": {}
+  },
+  "release": {
+    "eligible": false,
+    "violations": [
+      "REL-003: Full-tier eval did not pass on release candidate",
+      "REL-006: Full-tier model spend $75.00 exceeds policy cap $50.00 without policy-owner override",
+      "REL-007: Full-tier CI minutes 120 exceeds policy cap 90 without policy-owner override"
+    ],
+    "candidate_digest": "sha256:3d3a50bb61ea34c7e1796981b063deee7b6f12a5be205a91c05325e4557e1091",
+    "signing": "unsigned-local"
+  }
+}
